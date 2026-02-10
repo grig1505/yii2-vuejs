@@ -1,0 +1,155 @@
+import departament from '~/components/departament/departament.vue'
+import PageTitle from '~/components/page-title/page-title.vue'
+
+export default {
+  name: "catalog",
+  components: {
+    departament,
+    PageTitle,
+  },
+  head() {
+    return {
+      title: this.$t('HEADER_LINK_CATALOG'),
+      meta: [
+        {hid: 'description', name: 'description', content: 'Каталог химического сырья ГК ЕТС. Общая и специальная химия, продукция для фармацевтики, строительства, промышленности, нефтедобычи. Запросите прайс! '},
+      ],
+    }
+  },
+  data() {
+    return {
+      //Позиция курсора скрола
+      scrollPath: 0,
+      //Позиция Контейнера
+      scrollCount: 0,
+      //Интервал для скрола по клику
+      scrollInterval: '',
+      //Флаги видимости кнопок скрола
+      leftScrollButtonVisible: false,
+      rightScrollButtonVisible: true,
+      //Начальная позиция событий touch
+      touchStartPosition: 0,
+    }
+  },
+  methods: {
+    touchHandler(event) {
+      //Устанавливаем начальную позицию события touch
+      if (event.changedTouches) {
+        this.touchStartPosition = Math.floor(event.changedTouches[0].clientX)
+      }
+    },
+    setScrollPosition(limit){
+      if( this.scrollCount <= limit ){
+        this.scrollCount = limit
+        this.scrollPath = (this.$refs.scrollBar.clientWidth - 100)
+        this.leftScrollButtonVisible = true
+        this.rightScrollButtonVisible = false
+      }
+      if( this.scrollCount >= 0 ){
+        this.scrollCount = 0
+        this.scrollPath = 0
+        this.leftScrollButtonVisible = false
+        this.rightScrollButtonVisible = true
+      }
+      //Двигаем контейнер
+      this.$refs.departamentContainer.style.left = this.scrollCount + 'px'
+      //Двигаем курсор скрола
+      this.$refs.scrollСursor.style.left = this.scrollPath + 'px'
+    },
+    //Скролл перетаскиванием на touch
+    touchSсroll(event) {
+      //Проверяем необходимость обработки
+      if (process.browser && window.innerWidth > 760) {
+        //  Ограничение скрола
+        var limit = this.$refs.wrapper.offsetWidth - this.$refs.departamentContainer.offsetWidth,
+          //Определяем расстояние
+          path = (this.touchStartPosition - event.changedTouches[0].clientX)
+          //  Сдвиг контейнера
+        this.scrollCount -= path
+        //  Сдвиг курсора скрола
+        this.scrollPath -=(this.$refs.scrollBar.clientWidth - 100) / Math.floor(limit / path)
+        this.leftScrollButtonVisible = true
+        this.rightScrollButtonVisible = true
+        this.setScrollPosition(limit)
+        //Запоминаем позицию касания
+        this.touchStartPosition = Math.floor(event.changedTouches[0].clientX)
+      }
+    },
+    //Скрол прокруткой колёсика мышки
+    scrollContainer(event) {
+      if (process.browser && window.innerWidth > 760) {
+        var deltaY = event.deltaY
+        event.preventDefault()
+        var limit = this.$refs.wrapper.offsetWidth - this.$refs.departamentContainer.scrollWidth
+        if (event.deltaY && event.deltaX === 0) {
+          this.scrollCount -=deltaY
+          this.scrollPath -= (this.$refs.scrollBar.clientWidth - 100) / Math.floor(limit / deltaY)
+          this.leftScrollButtonVisible = true
+          this.rightScrollButtonVisible = true
+        }
+        this.setScrollPosition(limit)
+      }
+    },
+    //Скрол кнопками (при зажатии)
+    scrollContainerButton(deltaY) {
+      this.scrollInterval = setInterval(() => {
+        var limit = this.$refs.wrapper.offsetWidth - this.$refs.departamentContainer.scrollWidth
+        this.scrollCount -= deltaY
+        this.scrollPath -= (this.$refs.scrollBar.clientWidth - 100) / Math.floor(limit / deltaY)
+        this.leftScrollButtonVisible = true
+        this.rightScrollButtonVisible = true
+        this.setScrollPosition(limit)
+      }, 50)
+    },
+    clearScrollInterval() {
+      clearInterval(this.scrollInterval)
+      this.scrollInterval = 0
+    },
+    //Обработка touch на кнопки скрола
+    touchButtonSrollRight() {
+      //Защита от запуска дубликата
+      if (!this.scrollInterval) {
+        this.scrollContainerButton(100)
+      }
+    },
+    touchButtonSrollLeft() {
+      //Защита от запуска дубликата
+      if (!this.scrollInterval) {
+        this.scrollContainerButton(-100)
+      }
+    },
+    resize(){
+      var limit = this.$refs.wrapper.offsetWidth - this.$refs.departamentContainer.offsetWidth
+      this.scrollPath = ((this.$refs.scrollBar.clientWidth - 100)/100)*( (this.scrollCount / limit) * 100)
+      this.$refs.scrollСursor.style.left = this.scrollPath + 'px'
+      if(limit >  this.scrollCount){
+        this.scrollCount = limit
+        this.$refs.departamentContainer.style.left = this.scrollCount + 'px'
+      }
+    },
+  },
+  created() {
+    // this.$store.dispatch('catalog/getDepartaments')
+    //Отображение контента при изменении размера окна
+    if (process.browser) {
+      window.addEventListener('resize',this.resize)
+    }
+  },
+  async fetch({store}){
+    await store.dispatch('catalog/getDepartaments')
+  },
+  destroyed(){
+    if (process.browser) {
+      window.removeEventListener('resize',this.resize)
+    }
+  },
+  computed:{
+    departaments(){
+      return this.$store.state.catalog.departaments
+    },
+  },
+  watch: {
+    '$i18n.locale'() {
+      this.$store.dispatch('catalog/getDepartaments')
+    },
+  },
+}

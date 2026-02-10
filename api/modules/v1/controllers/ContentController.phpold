@@ -1,0 +1,35 @@
+<?php
+
+namespace api\modules\v1\controllers;
+
+use api\modules\v1\components\Controller;
+use api\modules\v1\models\Block;
+use api\modules\v1\models\BlockShort;
+use Yii;
+use yii\data\ActiveDataProvider;
+use yii\db\ActiveQuery;
+use yii\web\ForbiddenHttpException;
+use yii\web\NotFoundHttpException;
+use yii\web\ServerErrorHttpException;
+use yii\helpers\ArrayHelper;
+
+class ContentController extends Controller
+{
+    public function behaviors()
+    {
+        return ArrayHelper::merge(parent::behaviors(), [
+            'authenticator' => [
+                'optional' => ['index'],
+            ],
+        ]);
+    }
+
+    public function actionIndex()
+    {
+        return [
+            'individual' => $model = Block::find()->andWhere(['type' => Block::TYPE_INDIVIDUAL])->all(),
+            'categories' => $model = BlockShort::find()->andWhere(['type' => Block::TYPE_CATEGORIES])->all(),
+            'products' => $model = BlockShort::find()->andWhere(['type' => Block::TYPE_PRODUCTS])->all(),
+        ];
+    }
+}

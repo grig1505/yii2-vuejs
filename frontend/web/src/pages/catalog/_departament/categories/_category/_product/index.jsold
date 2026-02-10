@@ -1,0 +1,27 @@
+import productContent from '~/components/product-content/product-content.vue'
+import {cookiesService} from '~/services/cookies-service.js'
+
+export default {
+  name: "index-product",
+  head() {
+    return {
+      title: this.$store.state.catalog.currentProduct.title,
+      meta: [
+        {hid: 'description', name: 'description', content: +this.$store.state.catalog.currentProduct.meta_description + ' . Купить по выгодной цене. В наличии на складе и под заказ. Узнать стоимость по запросу в ГК ЕТС.'},
+      ],
+    }
+  },
+  async fetch(context) {
+    var lang = cookiesService.gelLanguage()
+    if(lang=='ru'){
+      await context.store.dispatch('catalog/getProductById', context.params.product)
+    }else {
+      await context.redirect(context.store.app.localePath({ name: 'catalog-departament-categories', params: { departament:  context.params.departament}}))
+    }
+  },
+  scrollToTop: true,
+  components: {
+    productContent,
+  },
+
+}

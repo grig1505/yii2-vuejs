@@ -1,0 +1,20 @@
+.height-transition {
+    display: block;
+    position: relative;
+
+    .helper {
+        visibility: hidden;
+        position: absolute;
+        height: max-content;
+        box-sizing: border-box;
+    }
+
+    .content {
+        box-sizing:border-box;
+        transition: height 0.5s ease;
+        height: 0;
+        overflow: hidden;
+
+    }
+
+}

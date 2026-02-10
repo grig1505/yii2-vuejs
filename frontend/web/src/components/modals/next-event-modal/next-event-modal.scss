@@ -1,0 +1,51 @@
+.nextevent{
+  width: 380px;
+  padding: 40px;
+  background-color: white;
+  position: relative;
+  color: #005da3;
+  @media screen and (max-width: 550px) {
+    width: 100%;
+  }
+  .error{
+    border: 1px solid red!important;
+  }
+  .title{
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 16px;
+  }
+  .nextevent-link,.nextevent-link a{
+    cursor: pointer;
+    text-decoration: underline;
+    color: #005da3;
+    font-size: 14px;
+    margin: 20px 0;
+  }
+
+  .close-button{
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    top: 0;
+    right: -30px;
+    cursor: pointer;
+    .gray-close-icon{
+      display: none;
+    }
+    img{
+      width: 100%;
+    }
+    @media screen and (max-width: 550px) {
+      top: 5px;
+      right: 5px;
+      .white-close-icon{
+        display: none;
+      }
+      .gray-close-icon{
+        display: block;
+      }
+    }
+  }
+
+}

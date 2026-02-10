@@ -1,0 +1,107 @@
+<template>
+  <div class="product">
+    <div class="head">
+      <h1>{{currentProduct.title}}</h1>
+    </div>
+    <div class="content">
+      <div class="content-title">
+        О продукте
+      </div>
+      <div class="description" v-html="currentProduct.description">
+      </div>
+      <div class="information">
+        <div class="item-information" v-show="currentProduct.manufacturer">
+          <div class="information-title" >
+            Производитель
+          </div>
+          {{currentProduct.manufacturer}}
+        </div>
+        <!--          <div class="item-information">-->
+        <!--             <div class="information-title">-->
+        <!--               Упаковка-->
+        <!--            </div>-->
+        <!--            <ul>-->
+        <!--              <li v-for="(tara, index) in currentProduct.packing" :key="index">-->
+        <!--                {{tara.title}} <span>({{tara.count}})</span>-->
+        <!--              </li>-->
+        <!--            </ul>-->
+        <!--          </div>-->
+        <div class="item-information" v-if="currentProduct.formula">
+          <div class="information-title">
+            Химическое название
+          </div>
+          {{currentProduct.formula}}
+        </div>
+        <div class="item-information" v-if="currentProduct.casNumber">
+          <div class="information-title">
+            CAS
+          </div>
+          {{currentProduct.casNumber}}
+        </div>
+      </div>
+      <div class="documents">
+        <div class="information-title">
+          Документы
+        </div>
+        <div class="not-authorized" v-show="!getToken">
+          Доступ к документам имеют только авторизованные пользователи,
+          поэтому Вам необходимо <nuxt-link to="/registration?tab=authorization"><span>Войти</span></nuxt-link>
+          в личный кабинет  или <nuxt-link to="/registration"> <span>Зарегистрироваться</span></nuxt-link>.
+        </div>
+        <div class="authorized" v-show="getToken">
+          <div class="file" v-for="(file,index) in currentProduct.files" :key="index">
+            <a :href="file.src" target="_blank" download="download"> <img src="../../assets/images/download.svg" alt="download"></a>
+            <div class="name"> {{file.title}} <span class="size">({{file.size}})</span> </div>
+          </div>
+        </div>
+      </div>
+      <div class="feedback"  v-if="currentProduct.manager && currentProduct.manager.length">
+        <div class="content-title">
+          Связаться
+        </div>
+        <div class="manager" v-for="(contact,index) in currentProduct.manager" :key="index">
+          <div class="manager-name">
+            {{contact.name}}
+          </div>
+          <a :href="'tel:'+contact.phone" class="manager-phone">
+            {{contact.phone}}
+            <span v-if="contact.phoneExt">{{$t('CONTACTS_PHONE_EXT')}} {{contact.phoneExt}}</span>
+          </a>
+          <div class="button" @click="openModalFeedback()">оставить заявку</div>
+        </div>
+      </div>
+<!--      <div v-if="currentProduct.coFormulation && currentProduct.coFormulation.length" class="content-title">-->
+<!--        Используются в совместной рецептуре-->
+<!--      </div>-->
+<!--      <div v-if="currentProduct.coFormulation && currentProduct.coFormulation.length" class="coFormulation">-->
+<!--        <div class="formulation-button left"-->
+<!--             :class="{'active':classActiveLeftFlag}"-->
+<!--             v-touch:start="toutchLeft"-->
+<!--             v-touch:end="clearScrollInterval"-->
+<!--             @mousedown="scrollIntervalStart('left')"-->
+<!--             @mouseup="clearScrollInterval()"-->
+<!--        ></div>-->
+<!--        <div class="formulation-wrapper" ref="formulationWrapper">-->
+
+<!--          <div class="formulation-container"-->
+<!--               v-touch:moving="touchSroll"-->
+<!--               v-touch:start="touchHandler"-->
+<!--               ref="formulationContainer">-->
+<!--            <div class="formulation-item" v-for="(product, index) in currentProduct.coFormulation" :key="index">-->
+<!--              <div class="formulation-title">{{product.category}}</div>-->
+<!--              <div class="formulation-name">{{product.title}}</div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div >-->
+<!--        <div class="formulation-button right"-->
+<!--             :class="{'active':classActiveRightFlag}"-->
+<!--             v-touch:start="toutchRight"-->
+<!--             v-touch:end="clearScrollInterval"-->
+<!--             @mousedown="scrollIntervalStart('right')"-->
+<!--             @mouseup="clearScrollInterval()"></div>-->
+<!--      </div>-->
+    </div>
+  </div>
+</template>
+<script src="./product-content.js"></script>
+<style src="./product-content.scss" lang="scss" scoped></style>

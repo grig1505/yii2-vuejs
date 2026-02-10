@@ -1,0 +1,28 @@
+import CategoryContent from '~/components/category-content/category-content.vue'
+export default {
+  name: "index_category",
+  scrollToTop: true,
+  components:{
+    CategoryContent,
+  },
+  head() {
+    return {
+      title: this.$store.state.catalog.currentCategory.title,
+      meta: [
+        {hid: 'description', name: 'description', content: +this.$store.state.catalog.currentCategory.meta_description},
+      ],
+    }
+  },
+  // created() {
+  //   this.$store.dispatch('catalog/getCategoryById',{id:this.$route.params.category,type:'categories'})
+  // },
+  async fetch({store, params}) {
+    await store.dispatch('catalog/getCategoryById',{id:params.category,type:'categories'})
+  },
+  watch: {
+    '$route.params.category'() {
+      if(this.$route.params.category) this.$store.dispatch('catalog/getCategoryById',{id:this.$route.params.category,type:'categories'})
+      // обрабатываем изменение параметров маршрута...
+    },
+  },
+}

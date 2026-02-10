@@ -1,0 +1,169 @@
+<?php
+
+namespace common\models;
+
+use common\traits\SoftDeleteQueryTrait;
+use common\traits\SoftDeleteTrait;
+use common\components\multilingual\db\MultilingualQuery;
+use common\components\multilingual\behaviors\MultilingualBehavior;
+use common\components\multilingual\db\MultilingualLabelsTrait;
+use common\components\multilingual\db\MultilingualTrait;
+use Yii;
+use yii\db\ActiveQuery;
+use yii\behaviors\TimestampBehavior;
+
+/**
+ * This is the model class for table "category".
+ *
+ * @property int $category_id
+ * @property int $parent_id
+ * @property string $original_id
+ * @property int $level
+ * @property string $name
+ * @property string $description
+ * @property string $meta_description
+ * @property int $created_at
+ * @property int $deleted_at
+ * @property int $updated_at
+ *
+ * @property UserCategory[] $userCategories
+ */
+class Category extends \yii\db\ActiveRecord
+{
+    use SoftDeleteTrait;
+
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return '{{%category}}';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['parent_id', 'level', 'created_at', 'updated_at', 'deleted_at'], 'integer'],
+            [['original_id'], 'string', 'max' => 300],
+            [['name'], 'string', 'max' => 255],
+            [['description'], 'string'],
+            [['meta_description'], 'string'],
+        ];
+    }
+
+    /**
+     * @return array
+     */
+    public function behaviors()
+    {
+        return [
+            'timestamp' => [
+                'class' => TimestampBehavior::class,
+            ],
+            'multilingual' => [
+                'class' => MultilingualBehavior::class,
+                'attributes' => [
+                    'name', 'description', 'meta_description'
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'category_id' => Yii::t('main', 'Category ID'),
+            'parent_id' => Yii::t('main', 'Parent ID'),
+            'level' => Yii::t('main', 'Level'),
+            'original_id' => Yii::t('main', 'Original ID'),
+            'name' => Yii::t('main', 'Name'),
+            'description' => Yii::t('main', 'Description'),
+            'meta_description' => Yii::t('main', 'Meta Description'),
+            'created_at' => Yii::t('main', 'Created At'),
+            'deleted_at' => Yii::t('main', 'Deleted at'),
+            'updated_at' => Yii::t('main', 'Updated At'),
+        ];
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCategoryLangs()
+    {
+        return $this->hasMany(CategoryLang::className(), ['owner_id' => 'category_id']);
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getUserCategories()
+    {
+        return $this->hasMany(UserCategory::className(), ['category_id' => 'category_id']);
+    }
+
+    public static function getFilterMappingTop()
+    {
+        $result = [];
+        foreach (self::find()->parent()->all() as $entity)
+            $result[$entity->category_id] = $entity->name;
+        return $result;
+    }
+
+    /**
+     * @return \yii\db\ActiveQuery
+     */
+    public function getParent()
+    {
+        return $this->hasOne(Category::class, ['category_id' => 'parent_id']);
+    }
+
+
+    /**
+     * @return CategoryQuery
+     */
+    public static function find()
+    {
+        return new CategoryQuery(get_called_class());
+    }
+}
+
+/**
+ * Class CategoryQuery
+ * @package common\models
+ */
+class CategoryQuery extends ActiveQuery
+{
+    use MultilingualTrait;
+    use SoftDeleteQueryTrait;
+    
+    /**
+     * @return $this
+     */
+    public function parent()
+    {
+        return $this->andWhere([$this->modelClass::tableName() . '.[[parent_id]]' => null]);
+    }
+
+    /**
+     * @return $this
+     */
+    public function notParent()
+    {
+        return $this->andWhere(['>', $this->modelClass::tableName() . '.[[parent_id]]', 0])
+            ->andWhere($this->modelClass::tableName() . '.parent_id IS NOT NULL');
+    }
+
+    /**
+     * @return $this
+     */
+    public function not($id)
+    {
+        return $this->andWhere(['<>', $this->modelClass::tableName() . '.[[category_id]]', $id]);
+    }
+}

@@ -1,0 +1,47 @@
+<template>
+  <div class="contacts">
+    <client-only>
+    <gallery :images="images" :index="index" @close="closeDrivingDirections()"/>
+    </client-only>
+    <page-title :title="$t('CONTACTS_PAGE_TITLE')"/>
+    <div class="contacts-content">
+      <!--pre>
+      {{$nuxt.$store.state.content.contacts['Санкт-Петербург']}}
+      </pre-->
+      <div class="contact-group"
+           v-for="(group, index) in contacts"
+           :key="index">
+        <div class="city">{{index}}</div>
+        <div class="item-contact" v-for="(contact, index) in group" :key="index">
+          <div class="name">
+            <span v-if="contact.name">{{contact.name}}</span>
+          </div>
+          <div class="info">
+            <div class="address">
+              <img src="../../assets/images/location-icon.svg" alt="" @click="openMap(contact)">
+              {{contact.address}}
+            </div>
+            <div class="phone">
+              <a :href="'tel:' + contact.phone">{{contact.phone}} <span v-if="contact.phoneExt">{{$t('CONTACTS_PHONE_EXT')}} {{contact.phoneExt}}</span></a>
+            </div>
+            <div class="phone" v-if="contact.fax">
+              <a>{{contact.fax}} ({{$t('CONTACTS_FAX')}})</a>
+            </div>
+            <div class="email">
+              <a :href="'mailto:'+ contact.email">{{contact.email}}</a>
+            </div>
+            <!--div v-if="contact.drivingDirections" class="driving-directions" @click="openDrivingDirections(contact.drivingDirections)">
+              {{$t('CONTACTS_DRIVING_DIRECTIONS')}}
+            </div-->
+            <a  v-if="contact.drivingDirections" :href="`/images/pdf/${contact.drivingDirections}`" class="driving-directions">{{$t('CONTACTS_DRIVING_DIRECTIONS')}}</a>
+            <div class="driving-directions" @click="openMap(contact)">{{$t('CONTACTS_ON_MAP')}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="./contacts.js"></script>
+
+<style scoped lang="scss" src="./contacts.scss"></style>

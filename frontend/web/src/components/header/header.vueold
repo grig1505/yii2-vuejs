@@ -1,0 +1,55 @@
+<template>
+    <header :class="{'registration-page':registrationPage}">
+      <div class="main-container" :class="{'registration-page':registrationPage}">
+        <div class="toogle-menu mobile " @click="toogleMenu()" :class="{'close':toogleMenuFlag,'registration-page':registrationPage}">
+            <span class="item-icon"></span>
+            <span class="item-icon"></span>
+            <span class="item-icon"></span>
+        </div>
+        <div class="logo">
+          <nuxt-link :to="localePath('index')">
+          <img v-show="lang==='ru'" src="../../assets/images/logo_ru.svg" alt="logotype">
+          <img  v-show="lang==='en' || lang==='cn'" src="../../assets/images/logo_en.svg" alt="logotype">
+          </nuxt-link>
+        </div>
+        <search-bar :class="{'registration-page':registrationPage}" />
+        <div class="login-mobile mobile" :class="{'registration-page':registrationPage}">
+          <!--<div class="login-button">-->
+            <!--<img src="../../assets/images/profile-mobile.svg" alt="profile-mobile">-->
+          <!--</div>-->
+          <client-only>
+            <nuxt-link v-if="!loginFlag"  :to="localePath('registration')">
+              <div class="sign">
+                {{$t('HEADER_BUTTON_SIGN')}}
+              </div>
+            </nuxt-link>
+            <router-link  v-if="loginFlag" :to="this.localePath('account')"> <div class="login-button">
+              <img src="../../assets/images/user.svg" alt="profile-mobile">
+            </div> </router-link>
+          </client-only>
+        </div>
+        <mobile-menu :open="toogleMenuFlag" @routeGo="toogleMenuFlag=false"/>
+      </div>
+      <div class="dop-container desktop" :class="{'registration-page':registrationPage}">
+          <language-dropdown class="desktop"/>
+        <div class="login" >
+          <client-only>
+          <nuxt-link v-if="!loginFlag"  :to="localePath('registration')">
+            <div class="sign">
+              {{$t('HEADER_BUTTON_SIGN')}}
+            </div>
+          </nuxt-link>
+          <router-link  v-if="loginFlag" :to="localePath('account')"> <div class="login-button">
+            <img src="../../assets/images/user.svg" alt="profile-mobile">
+          </div> </router-link>
+          </client-only>
+        </div>
+      </div>
+      <div class="back-in-registration-page" @click="$router.go(-1)" :class="{'registration-page':registrationPage}">
+        <img src="../../assets/images/close.svg" alt="close">
+      </div>
+    </header>
+</template>
+
+<script src="./header.js" scoped></script>
+<style lang="scss" src="./header.scss" scoped></style>

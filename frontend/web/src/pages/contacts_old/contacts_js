@@ -1,0 +1,69 @@
+import PageTitle from '~/components/page-title/page-title.vue'
+import modal from '~/components/modals/modal.vue'
+import http from "../../services/http"
+
+
+export default {
+  name: "index",
+  components:{
+    PageTitle,
+    modal,
+  },
+  head() {
+    const i18nSeo = this.$nuxtI18nSeo()
+    return {
+      title: this.$t('FOOTER_LINK_CONTACS'),
+      meta: [
+        {
+          hid: 'description', 
+          name: 'description', 
+          content: 'Адреса офисов и логистических центров ГК ЕТС, крупнейшего дистрибьютора и поставщика химического сырья в России и СНГ. ',
+        },
+        ...i18nSeo.meta,
+      ],
+      link: [...i18nSeo.link],
+    }
+  },
+  async asyncData({store, app}){
+    store.dispatch('meta/setMeta', {
+      title: app.i18n.t('META_CONTACTS_TITLE'),
+      description: app.i18n.t('META_CONTACTS_DESCRIPTION'),
+    })
+  },
+  data(){
+    return {
+      modalFlag:false,
+      mapData:{},
+      images:[],
+      index:null,
+    }
+  },
+  created(){
+    this.$store.dispatch('content/getContacts')
+
+  },
+  methods:{
+    openMap(data){
+      this.$nuxt.$emit('OPEN-MODAL',{type:'map',data})
+    },
+    openDrivingDirections(image){
+      this.images.push(image)
+      this.index = 0
+
+    },
+    closeDrivingDirections(){
+      this.images=[]
+      this.index = null
+    },
+  },
+  computed:{
+    contacts(){
+      return this.$store.state.content.contacts
+    },
+  },
+  watch: {
+    '$i18n.locale'() {
+      this.$store.dispatch('content/getContacts')
+    },
+  },
+}

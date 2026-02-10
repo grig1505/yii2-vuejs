@@ -1,0 +1,103 @@
+.language {
+    width: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 75px;
+    margin-right: -2px;
+    cursor: pointer;
+    margin-left: 4px;
+    margin-top: 0px;
+    @media screen and (max-width: 1250px) {
+        width: auto;
+        display: inline-flex;
+        height: 40px;
+    }
+    &:hover .languageFlag{
+        color: #000 !important;
+        @media screen and (max-width: 1250px) {
+            background-color: transparent;
+        }
+    }
+    &.open-dropdown {
+        background-color: #fff;
+        @media screen and (max-width: 1250px) {
+            background-color: transparent;
+        }
+    }
+    .language-icon {
+        width: 49px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #033F85;
+        font-size: 0.6rem;
+        background: url("../../assets/images/arrow-dropdown.svg") no-repeat center center;
+        background-position-x: 36px;
+        .arrow {
+            width: 12px;
+        }
+        img {
+            width: 20px;
+            margin-right: 16px;
+        }
+    }
+    .language-dropdown {
+        position: absolute;
+        right: 0;
+        top: 75px;
+        padding-top: 0px;
+        margin-right: 0px !important;
+        overflow: hidden;
+        max-height: 0px;
+        transition: max-height 0.3s ease;
+        z-index: 34;
+        @media screen and (max-width: 1250px) {
+            left: -51px;
+            right: unset;
+            top: 50px;
+        }
+        &.open-dropdown {
+            max-height: 165px;
+        }
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            background-color: white;
+            a {
+                color: black;
+            }
+            li {
+                padding: 10px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: flex-start;
+                width: 111px;
+                cursor: pointer;
+                font-weight: bold;
+                &:hover {
+                    background-color: #eaf2f8;
+                }
+                &.active {
+                    background-color: #e4ecf4;
+                    color: #005da3;
+                    a {
+                        color: #005da3;
+                    }
+                }
+                img {
+                    width: 20px;
+                    margin-right: 10px;
+                }
+            }
+        }
+    }
+    .languageFlag2,
+    .languageFlag {
+        font-size: 15px;
+        margin-right: 10px;
+        font-weight: bold;
+    }
+}

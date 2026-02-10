@@ -1,0 +1,39 @@
+<template>
+    <div class="catalog">
+      <page-title :title="$t('HEADER_LINK_CATALOG')"/>
+
+      <div class="wrapper-catalog" ref="wrapper">
+        <div v-show="leftScrollButtonVisible" class="scroll-button left"
+             v-touch:start="touchButtonSrollLeft"
+             v-touch:end="clearScrollInterval"
+             @mousedown="scrollContainerButton(-50)"
+             @mouseout="clearScrollInterval()"
+             @mouseup="clearScrollInterval()">
+          <img src="../../assets/images/next-arrow-left.svg" alt="">
+        </div>
+        <div class="departament-container"
+             v-touch:moving="touchSсroll"
+             v-touch:start="touchHandler"
+             @wheel="scrollContainer($event)"
+             ref="departamentContainer">
+          <departament v-for="departament in departaments" :departament="departament" :key="departament.id"/>
+        </div>
+        <div v-show="rightScrollButtonVisible"
+             class="scroll-button right"
+             v-touch:start="touchButtonSrollRight"
+             v-touch:end="clearScrollInterval"
+             @mousedown="scrollContainerButton(50)"
+             @mouseout="clearScrollInterval()"
+             @mouseup="clearScrollInterval()">
+          <img src="../../assets/images/next-arrow-right.svg" alt="">
+        </div>
+        <div class="scroll-bar" ref="scrollBar">
+          <div class="scroll-cursor" ref="scrollСursor"></div>
+        </div>
+      </div>
+    </div>
+</template>
+
+<script src="./catalog.js" scoped></script>
+
+<style lang="scss" src="./catalog.scss" scoped></style>

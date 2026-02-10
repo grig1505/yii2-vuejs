@@ -1,0 +1,68 @@
+.allmenu{ 
+  ul{
+    margin-top: 25px;
+    margin-bottom: 15px;
+    padding: 0;
+    transition: all 0.5s ease;
+    text-transform: uppercase;
+  }
+  li{
+    font-weight: 700;
+    font-size: .9rem;
+    margin: 8px 0 0px;
+    list-style: none;
+    border-bottom: 1px solid gray;
+    padding-top: 10px;
+    padding-bottom: 20px;
+  }
+  .list-open, a{
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 20px;
+  color: #fff;
+  cursor: pointer;
+  }
+  ul li ul li{
+    border-bottom: none;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    margin: 5px 5px; 
+  }
+  ul li ul{
+    transition: all 0.5s ease;
+  }
+  ul li ul li a,.tlz{
+
+    font-size: 18px;
+  }
+  ul li ul li{
+    margin: 10px 10px;
+  }
+  .list {
+    display: none;
+  }
+  .list-open{
+    width: 100%;
+    z-index: 2;
+    position: relative;
+  }
+  .list.active {
+    display: block;
+    transition: all 0.5s ease;
+  }
+  .down{
+    transition: all 0.5s ease;
+    content: url('../../../assets/images/i/str-menu-mob.svg');
+    float: right;
+    width: 19px;
+    margin-top: -16px;
+    z-index: 0;
+    position: relative;
+  }
+  .up{
+    transform: rotate(180deg);
+  }
+  
+}
+
+

@@ -1,0 +1,117 @@
+.publications{
+  .head{
+    box-sizing: border-box;
+    width: 100%;
+    padding-left: 35px;
+    display: flex;
+    align-items: center;
+    background-color: #0f3c60;
+    color: white;
+    font-size: 20px;
+    height: 120px;
+    text-transform: uppercase;
+    font-weight: bold;
+    @media screen and (max-width:1000px){
+      height: 65px;
+      font-size: 15px;
+      padding-left: 15px;
+
+    }
+  }
+  .publications-wrap{
+    display: flex;
+    align-items: flex-start;
+    @media screen and (max-width:1000px){
+      flex-direction: column;
+    }
+    .publications-container{
+      width: 100%;
+    }
+  }
+  .publications-list{
+    max-width: 600px;
+    list-style: none;
+    display: block;
+    margin: 85px auto;
+    padding: 0;
+    box-sizing: border-box;
+    min-height: calc(100vh - 390px);
+    @media screen and (max-width:600px){
+      width: 100%;
+      padding: 15px;
+      margin: 0px 0;
+    }
+    .publications-item{
+      margin-bottom: 40px;
+      @media screen and (max-width:600px){
+        margin-bottom: 20px;
+      }
+      .publications-title{
+        text-decoration: none;
+        font-size: 18px;
+        color: #444749;
+        line-height: 1.39;
+        font-weight: bold;
+        &:hover{
+          color: #005da3;
+        }
+        @media screen and (max-width:600px){
+          font-size: 16px;
+        }
+      }
+      .publications-date{
+        margin-top: 10px;
+        line-height: normal;
+        font-size: 14px;
+        color: #84939f;
+
+      }
+    }
+  }
+  .pagination{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: max-content;
+    margin: 60px auto;
+    font-weight: bold;
+    @media screen and (max-width:600px){
+      margin: 20px auto;
+    }
+    .pagination-container{
+      span{
+        margin: 0 10px;
+        cursor: pointer;
+        font-size: 15px;
+        color: #444749;
+        &.active{
+          color: #005da3;
+          border-bottom: 2px solid #005da3;
+        }
+      }
+    }
+    .nav-button{
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+
+      background: {
+        position: center;
+        size: contain;
+      };
+      &.left{
+        background-image: url("../../../assets/images/arrow-left-smal-blue.svg");
+        &.disabled{
+          background-image: url("../../../assets/images/arrow-left-smal-gray.svg");
+        }
+      }
+      &.right{
+        background-image: url("../../../assets/images/arrow-right-smal-blue.svg");
+        &.disabled{
+          background-image: url("../../../assets/images/arrow-right-smal-gray.svg");
+        }
+      }
+    }
+
+  }
+}

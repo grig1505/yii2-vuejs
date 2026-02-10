@@ -1,0 +1,24 @@
+<template>
+    <div class="progress-block">
+        <div class="title">
+          <h2>{{$t('INDEX_PROGRESS_BLOCK_TITLE')}}</h2>
+        </div>
+<!--        <div class="sub-title">-->
+<!--          <p>{{$t('INDEX_PROGRESS_BLOCK_SUBTITLE')}}</p>-->
+<!--        </div>-->
+        <div class="images">
+          <img src="../../../assets/images/ICO.svg" alt="iso logo">
+          <img src="../../../assets/images/ICIS.svg" alt="icis logo">
+          <img src="../../../assets/images/AAA.svg" alt="aaa logo">
+        </div>
+      <router-link :to="localePath({ name: 'company-page', params: { page: 'about-us' }})">
+        <div class="more">
+          {{$t('INDEX_INFO_BLOCK_MORE')}}
+        </div>
+      </router-link>
+    </div>
+</template>
+
+<script src="./progress-block.js" scoped></script>
+
+<style lang="scss" src="./progress-block.scss" scoped></style>

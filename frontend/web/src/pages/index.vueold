@@ -1,0 +1,82 @@
+<template>
+ <div class="wrapper">
+   <main-block :categories="content.categories"/>
+   <div class="flex-container">
+     <news-block/>
+     <new-products :products="content.products"/>
+   </div>
+   <div class="flex-container">
+   <info-block
+     :content="content.individual[0]"
+     :classType="'big'"/>
+   <info-block
+     :content="content.individual[1]"/>
+   </div>
+   <div class="flex-container">
+   <info-block
+     :classType="'smalBg'"
+     :content="content.individual[2]"/>
+     <progress-block/>
+   </div>
+ </div>
+</template>
+
+<script src="./index.js"></script>
+
+<style lang="scss" scoped src="./index.scss"></style>
+
+
+
+
+
+
+    <!--div class="main-page-inner--science-blue">
+      
+      <div v-if="$i18n.locale === 'ru'" class="flex-container">
+        <div :style="{ backgroundImage: `url(${require('@/assets/images/st-petersburg-office.jpg')})` }"
+             class="photo-banner">
+        </div>
+        <info-block
+            :content=" {
+          title: 'ПРЕЗЕНТАЦИЯ ГК ЕТС',
+          subtitle: `С 1994 года мы успешно занимаемся поставками и производством современных высококачественных химических продуктов и строительных товаров от ведущих мировых и российских производителей, предлагая нашим клиентам надежный сервис и эффективные решения.`,
+          hrefPdf: '/pdf/2021_RU_ETC_web.pdf',
+       //   hrefVideo: '/',
+        }"
+            color="science-blue"
+            size="big"
+        />
+      </div>
+    
+    <div v-if="$i18n.locale === 'en'" class="flex-container">
+        <div :style="{ backgroundImage: `url(${require('@/assets/images/st-petersburg-office.jpg')})` }"
+             class="photo-banner">
+        </div>
+        <info-block
+            :content=" {
+          title: 'UTS Group at a glance',
+          subtitle: `Since 1994, we have been successfully engaged in the supply and production of modern high-quality chemical products and construction products from leading world and Russian manufacturers, offering our customers reliable service and effective solutions.`,
+          hrefPdf: '/pdf/2021_EN_UTS_web.pdf',
+          //   hrefVideo: '/',
+        }"
+            color="science-blue"
+            size="big"
+        />
+    </div>
+    <div v-if="$i18n.locale === 'cn'" class="flex-container">
+        <div :style="{ backgroundImage: `url(${require('@/assets/images/st-petersburg-office.jpg')})` }"
+             class="photo-banner">
+        </div>
+        <info-block
+            :content=" {
+          title: '悉尼科技大学集团一览',
+          subtitle: `自1994年以来，我们成功地从事了来自世界领先的制造商和俄罗斯制造商的现代高质量化学产品和建筑产品的供应和生产，为我们的客户提供可靠的服务和有效的解决方案。`,
+          hrefPdf: '/pdf/2021_EN_UTS_web.pdf',
+          //   hrefVideo: '/',
+        }"
+            color="science-blue"
+            size="big"
+        />
+    </div>
+
+    </div-->

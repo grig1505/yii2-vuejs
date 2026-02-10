@@ -1,0 +1,117 @@
+.search {
+  width: 850px;
+  margin: 0 auto;
+  @media screen  and (max-width: 900px){
+    width: 100%;
+    padding: 16px;
+  }
+
+  .search-title {
+    padding-top: 75px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #192a3a;
+    text-transform: uppercase;
+
+    @media screen and (max-width: 576px){
+      padding-top: 96px;
+    }
+  }
+  .tabs-container{
+    flex-wrap: wrap;
+    padding: 25px 0;
+    margin-left: -10px;
+    display: none;
+    @media screen and (max-width: 900px){
+      display: flex;
+
+    }
+    .tab-button{
+      cursor: pointer;
+      text-transform: uppercase;
+      color: #a2b1bd;
+      line-height: 1.43;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 0 10px;
+      &.active{
+        color: #005da3;
+      }
+    }
+  }
+
+  .search-result {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding-bottom: 30px;
+
+    .container {
+      width: 400px;
+      @media screen  and (max-width: 900px){
+        width: 100%;
+      }
+
+      &:first-child {
+        margin-right: 50px;
+      }
+
+      .search-result-group {
+        padding-top: 55px;
+        @media screen  and (max-width: 900px){
+          display: none;
+          padding: 0;
+          &.active{
+            display: block;
+          }
+        }
+        .title {
+          width: 100%;
+          font-weight: bold;
+          text-transform: uppercase;
+          font-size: 15px;
+          color: #192a3a;
+          padding-bottom: 12px;
+          border-bottom: 1px solid #e9e9e9;
+          @media screen  and (max-width: 900px){
+            display: none;
+          }
+
+          span {
+            color: #84939f;
+            margin-left: 10px;
+          }
+        }
+
+        .item-result {
+          padding-top: 35px;
+          @media screen  and (max-width: 900px){
+            padding-top: 25px;
+          }
+          .name{
+            font-weight: bold;
+            color: #192a3a;
+            font-size: 18px;
+            &:hover{
+              color: #005da3;
+            }
+
+          }
+          .sphere{
+            font-size: 15px;
+            color: #192a3a;
+            padding-top: 5px;
+          }
+          .category{
+            color: #84939f;
+            font-size: 15px;
+            padding-top: 5px;
+          }
+        }
+      }
+    }
+
+  }
+
+}

@@ -1,0 +1,26 @@
+<template>
+    <div class="company-menu">
+      <ul class="desktop">
+        <router-link v-for="(link, index) in linkList"
+                     :to="localePath({name:'company-page',params:{page:link.id}})"
+                     :class="{active:$route.path.indexOf(link.id) !== -1 }"
+                     :key="index"><li>{{link.title}}</li></router-link>
+      </ul>
+      <div class="mobile">
+        <div class="title" @click="toogleMenu($event)">
+          <span v-for="(title, index) in currentLink" :key="index">{{title.title}}</span>
+        </div>
+        <ul ref="mobileMenu">
+          <router-link v-for="(link, index) in linkList"
+                       :to="localePath({name:'company-page',params:{page:link.id}})"
+                       :class="{active:$route.path.indexOf(link.id) !== -1 }"
+                       :key="index"><li>{{link.title}}</li></router-link>
+
+        </ul>
+      </div>
+    </div>
+</template>
+
+<script src="./company-menu.js"></script>
+
+<style scoped lang="scss" src="./company-menu.scss"></style>

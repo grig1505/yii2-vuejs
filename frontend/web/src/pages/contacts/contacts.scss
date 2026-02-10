@@ -1,0 +1,139 @@
+.contacts {
+  .contacts-content {
+    padding-top: 40px;
+    @media screen and (max-width: 768px) {
+      padding: 0 16px;
+    }
+
+    .contact-group {
+      display: block;
+      margin: 0 auto;
+      width: 750px;
+      @media screen and (max-width: 768px) {
+        width: 100%;
+      }
+
+      .city {
+        box-sizing: border-box;
+        text-transform: uppercase;
+        font-size: 16px;
+        font-weight: bold;
+        color: #005da3;
+        padding-left: 245px;
+        margin-bottom: 15px;
+        margin-top: 40px;
+        @media screen and (max-width: 768px) {
+          padding-left: 0;
+        }
+      }
+      .name a{
+        color: #005da3;
+      }
+
+      .item-contact {
+        display: flex;
+        margin-bottom: 20px;
+        @media screen and (max-width: 768px) {
+          flex-direction: column;
+        }
+
+        .name {
+          flex-shrink: 0;
+          box-sizing: border-box;
+          width: 200px;
+          text-align: right;
+          font-weight: bold;
+          color: #192a3a;
+          font-size: 15px;
+          @media screen and (max-width: 768px) {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 10px;
+          }
+        }
+
+        .info {
+          padding-left: 45px;
+          font-size: 15px;
+          line-height: 1.47;
+          color: #192a3a;
+          @media screen and (max-width: 768px) {
+            padding-left: 30px;
+          }
+
+          .address {
+            position: relative;
+
+            img {
+              position: absolute;
+              top: -2px;
+              width: 15px;
+              left: 0;
+              cursor: pointer;
+              margin-right: 10px;
+              transform: translateX(-200%);
+            }
+          }
+
+          .phone {
+            a {
+              color: #192a3a;
+
+              span {
+                color: #005da3;
+              }
+            }
+            a:hover{
+              color: #000;
+            }
+          }
+
+          .email {
+            a {
+              font-size: 13px;
+              color: #005da3;
+              line-height: 1.69;
+            }
+            a:hover{
+              color: #000;
+            }
+          }
+
+          .driving-directions {
+            cursor: pointer;
+            line-height: 1.69;
+            color: #005da3;
+            font-size: 13px;
+
+            .pdf-icon{
+              top: 4px;
+              position: relative;
+              width: 15px;
+              left: 3px;
+            }
+
+            a{
+              display: flex;
+            }
+            a:hover{
+              color: #000;
+            }
+
+            svg#icon path {
+              top:5px;
+              position: relative;
+            }
+
+/*             svg#icon:hover path, svg#icon:hover polygon{
+              transition: all 300ms ease;
+              fill: #000;
+              color: #000;
+              background-color: #000;
+            } */
+
+          }
+        }
+      }
+    }
+  }
+}

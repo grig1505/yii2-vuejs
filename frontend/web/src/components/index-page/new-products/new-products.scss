@@ -1,0 +1,112 @@
+.new-products {
+  width: 100%;
+  flex: 0 0 40%;
+  height: 38vw;
+  background-color: #005da3;
+  padding: 66px 16px 30px 47px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-height: 535px;
+  @media screen and (min-width: 1401px) {
+    padding-right: calc(50% - 684px);
+    flex: auto;
+  }
+
+  @media screen and (max-width: 1024px) {
+    min-height: 400px;
+    box-sizing: border-box;
+    padding: 45px 16px;
+  }
+
+  .title {
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1.24rem;
+    line-height: 2.7rem;
+
+    h2 {
+      margin: 0;
+      padding: 0;
+    }
+
+    @media screen and (max-width: 1250px) {
+      font-size: 0.85rem;
+      line-height: 1.5rem;
+    }
+  }
+
+  .new-icon {
+    box-sizing: border-box;
+    width: 155px;
+    height: 122px;
+    background-color: #044e86;
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: #ffdd20;
+    font-weight: 900;
+    font-size: 1.7rem;
+    padding-top: 35px;
+    padding-left: 20px;
+    @media screen and (max-width: 1250px) {
+      width: 100px;
+      height: 40px;
+      padding-top: 17px;
+      padding-left: 10px;
+      font-size: 1rem;
+    }
+  }
+
+  .products-list {
+    margin-top: 34px;
+
+    ul {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      color: white;
+      text-transform: uppercase;
+
+      li {
+        a {
+          color: white
+        }
+
+        margin-bottom: 5px;
+        margin-right: 5px;
+        padding: 15px 35px;
+        border-radius: 10px;
+        border: 1px solid #3f84b7;
+        font-weight: bold;
+        @media screen and (max-width: 1250px) {
+          padding: 12px;
+          font-size: 0.7rem;
+        }
+      }
+    }
+  }
+
+  .to-catalog {
+    box-sizing: border-box;
+    width: 190px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: #005da3;
+    font-weight: bold;
+    text-transform: uppercase;
+    overflow: hidden;
+    @media screen and (max-width: 1250px) {
+      width: 150px;
+      height: 45px;
+      font-size: 0.85rem;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<template>
+    <div class="departament">
+        <div class="title" @click="openList($event)">{{departament.title}}</div>
+      <div class="categories">
+        <ul>
+          <li v-for="(category, index) in departament.categories" :key="index">
+<!--            <router-link :to="'/catalog/'+departament.id+'/'+'categories/'+category.id">-->
+            <router-link :to="localePath({name:'catalog-departament-categories-category',params: { departament: departament.id, category:category.id}})">
+              {{category.title}}
+            </router-link>
+          </li>
+        </ul>
+      </div>
+      <router-link :to="localePath({name:'catalog-departament-categories',params: { departament: departament.id}})">
+        <div class="view-all">
+          {{$t('DEPARTAMENT_COMPONENT_BUTTON_ALL')}}  <span>{{departament.categories.length}}</span>
+        </div>
+      </router-link>
+
+    </div>
+</template>
+
+<script scoped src="./departament.js"></script>
+<style lang="scss" scoped src="./departament.scss"></style>

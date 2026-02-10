@@ -1,0 +1,242 @@
+.text {
+  position: relative;
+  text {
+    display: none;
+  }
+}
+
+.lky {
+  color: #242424;
+  font-weight: bold;
+  font-size: 20px;
+}
+.svgpos1 {
+  position: relative;
+  .svgps1 {
+    position: relative;
+  }
+}
+.map-block {
+  position: relative;
+  background-color: #e8e8e8;
+  .mps {
+    display: flex;
+    height: 600px;
+    @media (max-width: 1660px) {
+      height: 800px;
+      flex-direction: column;
+      min-height: auto;
+    }
+    @media (max-width: 1210px) {
+      height: 800px;
+    }
+    @media (max-width: 990px) {
+      height: 560px;
+    }
+    @media (max-width: 815px) {
+      height: 588px;
+    }
+    @media (max-width: 488px) {
+      min-height: 406px;
+      height: 360px;
+    }
+  }
+  .lftblock {
+    flex: 40%;
+    padding-top: 65px;
+    padding-left: 120px;
+    display: inline-flex;
+    align-items: baseline;
+    flex-direction: column;
+    justify-content: unset;
+    @media (max-width: 1660px) {
+      max-height: 320px;
+    }
+    @media (max-width: 1210px) {
+      padding-top: 42px;
+      padding-left: 45px;
+    }
+    @media (max-width: 1025px) {
+      padding-left: 30px;
+      max-height: 335px;
+    }
+    @media (max-width: 598px) {
+      max-height: 322px;
+    }
+    .pr {
+      word-spacing: 100vw;
+      @media (max-width: 990px) {
+        word-spacing: normal;
+      }
+    }
+    .title {
+      text-transform: uppercase;
+      font-weight: bold;
+      font-size: 40px;
+      color: #242424;
+      @media (max-width: 990px) {
+        font-size: 30px;
+      }
+      @media (max-width: 815px) {
+        font-size: 25px;
+      }
+    }
+    .sub-title {
+      @media (max-width: 1660px) {
+        flex-direction: row;
+        display: flex;
+        flex-wrap: nowrap;
+      }
+      @media (max-width: 598px) {
+        flex-direction: column;
+      }
+      p {
+        font-size: 22px;
+        @media (max-width: 1660px) {
+          padding-right: 40px;
+          display: flex;
+          flex: 70%;
+        }
+        @media (max-width: 990px) {
+          font-size: 18px;
+        }
+        @media (max-width: 815px) {
+          font-size: 16px;
+        }
+        @media (max-width: 356px) {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  .cifr {
+    margin-top: 40px;
+    display: flex;
+    @media (max-width: 1660px) {
+      margin-top: -65px;
+      flex: 30%;
+    }
+    @media (max-width: 815px) {
+      margin-top: -59px;
+    }
+    @media (max-width: 598px) {
+      margin-top: 0;
+    }
+    .lcifr,
+    .rcifr {
+      width: 50%;
+      @media (max-width: 598px) {
+        width: 35%;
+      }
+      p {
+        font-size: 22px;
+        margin-top: 0;
+        padding-top: 0;
+        color: #242424;
+        @media (max-width: 990px) {
+          font-size: 18px;
+        }
+        @media (max-width: 815px) {
+          font-size: 16px;
+        }
+        @media (max-width: 356px) {
+          font-size: 14px;
+        }
+      }
+      span {
+        font-size: 70px;
+        color: #033f85;
+        font-weight: bold;
+        @media (max-width: 815px) {
+          font-size: 60px;
+        }
+      }
+    }
+  }
+
+  .maps {
+    flex: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 143px;
+    @media (max-width: 1210px) {
+      padding-top: 102px;
+    }
+    @media (max-width: 990px) {
+      padding-top: 67px;
+    }
+    @media (max-width: 815px) {
+      padding-top: 51px;
+    }
+    @media (max-width: 488px) {
+      display: none;
+    }
+
+    svg {
+      position: relative;
+      min-width: 100%;
+      .st0 {
+        fill: #ffffff;
+      }
+      .st1 {
+        fill-rule: evenodd;
+        clip-rule: evenodd;
+        fill: #ffffff;
+      }
+      .st2 {
+        fill-rule: evenodd;
+        clip-rule: evenodd;
+        fill: #fecc00;
+      }
+
+      #mappoints .path {
+        fill: #096bb4;
+        color: #096bb4;
+        cursor: pointer;
+        transition: 0.38s;
+      }
+
+      #mappoints:hover polygon {
+        cursor: pointer;
+        fill: #fff;
+        color: #fff;
+        transition: 0.38s;
+      }
+
+      #mappoints:hover path {
+        fill: #096bb4;
+        color: #096bb4;
+        cursor: pointer;
+        transition: 0.38s;
+      }
+      @media (max-width: 1655px) {
+        min-width: 80%;
+        max-width: 0px;
+      }
+      @media (max-width: 1400px) {
+        min-width: 96%;
+      }
+      @media (max-width: 1300px) {
+        min-width: 105%;
+      }
+      @media (max-width: 1015px) {
+        min-width: 105%;
+      }
+      @media (max-width: 990px) {
+        min-width: 96%;
+      }
+      @media (max-width: 815px) {
+        min-width: 125%;
+      }
+      @media (max-width: 770px) {
+        min-width: 135%;
+      }
+      @media (max-width: 488px) {
+        min-width: 140%;
+      }
+    }
+  }
+}

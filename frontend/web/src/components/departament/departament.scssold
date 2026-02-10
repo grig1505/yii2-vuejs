@@ -1,0 +1,103 @@
+.departament {
+  background-color: #0061aa;
+  width: 300px;
+  padding: 32px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-height: calc(100vh - 275px);
+  position: relative;
+  @media screen and (max-width: 1000px){
+    min-height: calc(100vh - 269px);
+  }
+  @media screen and (max-width: 760px){
+    width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    max-height: 55px;
+    box-sizing: border-box;
+    transition: max-height 0.5s ease;
+    padding: 16px;
+    &.open{
+      max-height: 1000px;
+      .title{
+        &::after{
+          transform: scale(1, -1)
+        }
+      }
+    }
+
+  }
+  &:hover {
+    background-color: #0c71bd !important;
+  }
+
+  &:nth-child(even) {
+    background-color: #005da3;
+  }
+
+  .title {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 70px;
+    font-size: 17px;
+    width: 100%;
+    line-height: 1.59;
+    //height: 80px;
+    text-transform: uppercase;
+    @media screen  and (max-width: 760px){
+      //height: 40px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      &::after{
+        content: url("../../assets/images/arrow-dropdown-white.svg");
+        margin-left: 10px;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+      }
+    }
+  }
+
+  .categories {
+    ul {
+      margin: 0;
+      margin-bottom: 35px;
+      padding: 0;
+      list-style: none;
+
+      li {
+        cursor: pointer;
+        margin-bottom: 15px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        line-height: 1.36;
+        &::after{
+          content: url('../../assets/images/arrow-dropdown.svg');
+          transform: rotate(-90deg);
+          margin-left: 10px;
+          flex-shrink: 0;
+        }
+        a{
+          word-break: break-word;
+          color: #7fbdec;
+        }
+      }
+    }
+  }
+  .view-all{
+    color: white;
+    padding: 10px 15px;
+    background-color: #1982d2;
+    width: max-content;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    span{
+      margin-left: 10px;
+      color: #54a6e0;
+    }
+  }
+}

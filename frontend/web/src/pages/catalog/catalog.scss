@@ -1,0 +1,16 @@
+.catalog{
+  box-sizing: border-box;
+  .wrapper-catalog{
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+    .departament-container{
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      flex-flow: wrap;
+      background-color: #0061aa;
+    }
+  }
+}

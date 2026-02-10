@@ -1,0 +1,269 @@
+    .easy-block {
+    box-sizing: border-box;
+    min-height: 535px;
+    position: relative;
+    background: #033F85 center;
+    background-size: auto;
+    background-size: cover;
+    color: #fff;
+    flex: 50%;
+    @media (max-width: 1025px){
+        order: -1; 
+    }
+    .blleft{
+      padding: 65px 65px 65px 120px;
+      @media (max-width: 1025px){
+            padding: 65px 65px 55px 30px;
+      }
+     }
+    .blright{
+      padding: 65px 120px 65px 65px;
+      @media (max-width: 1025px){
+            padding: 50px 24px 55px 30px;
+            height: 50vw;
+      }
+      @media (max-width: 990px){
+        height: 58vw;
+      }
+      @media (max-width: 770px){
+        height: 64vw;
+      }
+      @media (max-width: 640px){
+        height: 76vw;
+      }
+      @media (max-width: 598px){
+      height: 94vw;
+      }
+      @media (max-width: 488px){
+        height: 109vw;
+      }
+      @media (max-width: 405px){
+        height: 120vw;
+      }
+      @media (max-width: 367px){
+        height: 130vw;
+      }
+      @media (max-width: 330px){
+      height: 140vw;
+      }
+
+    }
+    .pr{
+      word-spacing: 100vw;
+      @media (max-width: 990px){
+          word-spacing: normal;
+      }
+    }
+    .info-block__content {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
+    }
+  
+    .info-block__btn-block {
+      display: flex;
+  
+    }
+  
+    .title {
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 40px;
+      line-height: 2.7rem;
+      margin-bottom: 20px;
+      color: #fff;
+      @media (max-width: 1025px){
+            margin-bottom: 30px;
+      }
+      @media (max-width: 990px){
+        font-size: 30px;
+      }
+      @media (max-width: 640px){
+        font-size: 25px;
+      }
+      @media (max-width: 356px){
+         font-size: 25px;
+      }
+    }
+  .perenos{
+    word-spacing: 100vw;
+   }
+    .sub-title p{
+      font-size: 22px;
+      line-height: 1.29;
+      @media (max-width: 990px){
+          font-size: 18px;
+      }
+      @media (max-width: 640px){
+        font-size: 16px;
+      }
+      @media (max-width: 356px){  
+        font-size: 14px;
+      }
+    }
+  
+    .pdfkas{
+      font-size: 18px;
+      color: #fff;
+      background-repeat: no-repeat;
+      display: inline-flex;
+      /* white-space: break-spaces; */
+      padding-top: 15px;
+      width: 143px;  
+      @media (max-width: 990px){
+      font-size: 18px;  
+      }
+      @media (max-width: 640px){
+      font-size: 16px;
+      }
+      @media (max-width: 356px){
+        font-size: 14px;
+      }
+     img{
+      padding-right: 12px;
+      display: block;
+     }
+
+
+    }
+  
+    .info-block__btn{
+      display: block;
+      padding-top: 30px;
+    }
+    .more {
+      font-size: 18px;
+      text-transform: uppercase;
+      box-sizing: border-box;
+      width: 175px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      background-color: #005da3;
+      color: white;
+      @media (max-width: 990px){
+      font-size: 18px;
+      }
+      @media (max-width: 640px){
+        font-size: 16px;
+      }
+      @media (max-width: 356px){
+        font-size: 14px;
+      }
+      &.video-link {
+        margin-left: 16px;
+      }
+    }
+        .css-button {
+          min-width: 140px;
+          max-width: 208px;
+          height: 48px;
+          font-size: 18px;
+          border-radius: 3px;
+          text-decoration: none;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          background-color: transparent;
+          transition: all 400ms ease;
+          color: #44ADE3;
+          border: 1px #44ADE3 solid;
+          
+      }
+  
+    .css-button:hover{
+        transition: all 400ms ease;
+        color: #fff;
+        background-color: #44ADE3;
+    }
+    .css-button:hover svg{
+        display: block;
+        transition: all 400ms ease;
+        color: #fff;
+    
+    }
+    .css-button:hover .css-button-icon{
+        transition: all 600ms ease;
+        padding-left: 22px;
+    }
+    .css-button-icon {
+        padding: 10px 30px 10px 10px;
+        text-shadow: none;
+        position: relative;
+    }
+    .css-button-text {
+        padding-left: 38px;
+        
+    }
+    .blbutton{
+      margin-top: 35px; 
+    }
+    &.big {
+      flex: 1 1 60%;
+    }
+  
+    &.small {
+      flex: 1 1 40%;
+  
+    }
+    &.smalleft {
+      flex:50%;
+  
+    }
+    
+    &.blue {
+      background-color: #005da3;
+      color: #fff;
+  
+      .title {
+        color: #fff;
+      }
+  
+      .more {
+        background-color: #fff;
+        color: #005da3;;
+      }
+    }
+  
+    &.scienceBlue {
+      background-color: #006DBF;
+      color: #fff;
+  
+      .title {
+        color: #fff;
+      }
+    }
+  
+    &.lightblue {
+      background-color: #2686ce;
+      color: #fff;
+  
+      .title {
+        color: #fff;
+      }
+    }
+  
+    &.gray {
+      background-color: #F1F5F6;
+      z-index: 1;
+      .title {
+          color: #242424;
+      }
+      .sub-title p{
+        color: #242424;
+      }
+      .more {
+        background-color: #005da3;
+        color: white;
+      }
+    }
+  
+  }//end
+
+   
+
+
+

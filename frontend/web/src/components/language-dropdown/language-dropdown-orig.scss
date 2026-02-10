@@ -1,0 +1,93 @@
+.language{
+  width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 75px;
+  margin-right: 5px;
+  cursor: pointer;
+  @media screen and (max-width:1250px) {
+    width: auto;
+    display: inline-flex;
+    height: 40px;
+  }
+  &:hover{
+    background-color: #005392;
+    @media screen and (max-width:1250px) {
+      background-color: transparent;
+    }
+  }
+  &.open-dropdown{
+    background-color: #005392;
+    @media screen and (max-width:1250px) {
+      background-color: transparent;
+    }
+  }
+
+  .language-icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:white;
+    font-size: 0.6rem;
+    .arrow{
+      width: 12px;
+    }
+
+    img{
+      width: 20px;
+      margin-right: 10px;
+
+    }
+  }
+  .language-dropdown{
+    position: absolute;
+    right: 0;
+    top: 75px;
+    padding-top: 5px;
+    overflow: hidden;
+    max-height: 0px;
+    transition: max-height 0.3s ease;
+    @media screen and (max-width:1250px) {
+      left: 0;
+      right: unset;
+      top: 30px
+    }
+    &.open-dropdown{
+      max-height: 150px;
+    }
+    ul{
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      background-color: white;
+      a{
+        color:black;
+      }
+      li{
+        padding: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 140px;
+        cursor: pointer;
+        font-weight: bold;
+
+        &:hover{
+          background-color: #eaf2f8;
+        }
+        &.active{
+          color:#005da3;
+          a{
+            color:#005da3;
+          }
+        }
+        img{
+          width: 20px;
+          margin-right: 10px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<template>
+  <div class="search-bar" >
+    <div class="links-list" :class="{'focus-search':focusSearchFlag}">
+      <ul>
+        <nuxt-link :to="this.localePath('catalog')"> <li>{{$t('HEADER_LINK_CATALOG')}}</li></nuxt-link>
+        <router-link :to="this.localePath('news')"><li> {{$t('HEADER_LINK_NEWS')}}</li></router-link>
+        <router-link :to="this.localePath({ name: 'company-page', params: { page: 'about-us' }})" ><li> {{$t('HEADER_LINK_COMPANY')}}</li></router-link>
+        <router-link :to="this.localePath('contacts')"><li> {{$t('HEADER_LINK_CONTACTS')}}</li></router-link>
+      </ul>
+    </div>
+    <div class="search" :class="{'focus-search':focusSearchFlag}">
+      <div class="search-icon">
+        <img src="../../assets/images/search.svg" alt="search-icon">
+      </div>
+      <input
+        type="text"
+        @focus="focusSearch"
+        @blur="blurSearch"
+        @input="debounceInput"
+        v-model="searchInput"
+        @keypress.enter="selectSearch(searchInput)"
+        :placeholder="$t('HEADER_SEARCH_PLACEHOLDER')"
+      >
+      <drop-down
+        :dataType="'searchPreview'"
+        :open="focusSearchFlag"
+        :options="tempPreview"
+        :filter="''"
+        @optionSelected="selectSearch($event)"/>
+    </div>
+  </div>
+</template>
+
+<script src="./search-bar.js" scoped></script>
+<style src="./search-bar.scss" lang="scss" scoped></style>

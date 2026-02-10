@@ -1,0 +1,190 @@
+.departament {
+  background-color: #0061aa;
+  background-size: 50% 50%;
+  width: calc(100% / 3);
+  padding: 32px 0 32px 32px;
+  box-sizing: border-box;
+  height: 435px;
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: calc(100% + 58px) 90px;
+
+  //&.volokna-i-tekstil {
+   // background-image: url("../../assets/images/departament-bg/volokna-i-tekstil.png");
+  //}
+
+  @media screen and (max-width: 1440px) {
+  }
+  @media screen and (max-width: 1440px) and (max-height: 1050px) and (orientation: landscape) {
+    // iPad pro - landscape
+  }
+  @media screen and (max-width: 1440px) and (max-height: 900px) and (orientation: landscape) {
+    // iPad pro - landscape
+  }
+  @media screen and (max-width: 1280px) and (orientation: portrait) {
+  }
+  @media screen and (max-width: 1280px) and (max-height: 1366px) and (orientation: portrait) {
+  }
+  @media screen and (max-width: 1280px) and (orientation: landscape) {
+  }
+  @media screen and (max-width: 1280px) and (max-height: 800px) and (orientation: landscape) {
+    // iPad Mini - landscape
+    height: 456px;
+  }
+  @media screen and (max-width: 1050px) and (max-height: 1400px) and (orientation: portrait) {
+    // iPad pro - portrait
+    height: 454px;
+  }
+  @media screen and (max-width: 800px) and (max-height: 1280px) and (orientation: portrait),
+    screen and (max-width: 824px) and (max-height: 412px) and (orientation: landscape) {
+    // Nexus 10 - portrait AND Pixel 2 XL - landscape
+    height: 402px;
+  }
+  @media screen and (max-width: 1000px) and (orientation: portrait) {
+    width: 50%;
+    padding: 15px 0 15px 15px;
+  }
+  @media screen and (max-width: 800px) and (max-height: 1280px) and (orientation: portrait) {
+  }
+  @media screen and (max-width: 1000px) and (orientation: landscape) {
+    width: 50%;
+    padding: 15px 0 15px 15px;
+  }
+  @media screen and (max-width: 800px) and (max-height: 1050px) and (orientation: portrait) {
+    // iPad Mini - portrait
+    height: 402px;
+  }
+  @media screen and (max-width: 650px),
+    screen and (max-width: 815px) and (max-height: 415px) and (orientation: landscape) {
+    max-height: unset;
+    height: 350px;
+    width: 100%;
+    min-height: 0;
+    padding-bottom: 40px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: max-height 0.5s ease;
+    background-size: 210px;
+    background-position: calc(100% + 60px) 40px;
+  }
+
+  &:hover {
+    background-color: #0c71bd !important;
+  }
+
+  &:nth-child(even) {
+    background-color: #005da3;
+  }
+
+  .title {
+    display: block;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 19px;
+    width: 100%;
+    line-height: 1.59;
+    //height: 80px;
+    text-transform: uppercase;
+    @media screen and (max-width: 1000px) {
+      margin-bottom: 7px;
+    }
+  }
+
+  .categories {
+    max-height: calc(100% - 80px);
+    overflow-y: auto;
+    /* width */
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    /* width */
+    //&:hover::-webkit-scrollbar {
+    //  width: 4px;
+    //}
+
+    /* Track */
+    &::-webkit-scrollbar-track {
+      background: #0061aa;
+    }
+
+    /* Handle */
+    &::-webkit-scrollbar-thumb {
+      background: #fff;
+    }
+
+    /* Handle on hover */
+    &::-webkit-scrollbar-thumb:hover {
+      background: #1982d2;
+    }
+
+    @media screen and (max-width: 650px) {
+      margin-bottom: 14px;
+    }
+    @media screen and (max-width: 1024px) {
+      padding-right: 10px;
+      &::-webkit-scrollbar,
+      &:hover::-webkit-scrollbar {
+        width: 4px;
+      }
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      li {
+        cursor: pointer;
+        margin-bottom: 15px;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        line-height: 1.36;
+
+        &::after {
+          //content: url('../../assets/images/arrow-dropdown.svg');
+          transform: rotate(-90deg);
+          margin-left: 10px;
+          flex-shrink: 0;
+        }
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        a {
+          word-break: break-word;
+          color: #7fbdec;
+
+          &:hover {
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  .view-all-catalog-link {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    .view-all {
+      color: white;
+      padding: 10px 15px;
+      background-color: #1982d2;
+      width: max-content;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+
+      span {
+        margin-left: 10px;
+        color: #54a6e0;
+      }
+    }
+  }
+}

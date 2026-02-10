@@ -1,0 +1,11 @@
+[
+  0,
+  {
+    "name": "email@email.com",
+    "url": "mailto:email@email.com"
+  },
+  {
+    "name": "+79000000000",
+    "url": "tel:+79000000000"
+  }
+]

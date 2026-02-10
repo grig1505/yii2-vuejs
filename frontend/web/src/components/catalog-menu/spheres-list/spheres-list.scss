@@ -1,0 +1,124 @@
+.navigation {
+  li {
+    cursor: pointer;
+  }
+
+  .title {
+    margin: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 35px;
+    img {
+      flex-shrink: 0;
+      padding: 10px;
+      transform: rotate(-90deg);
+      transition: transform 0.3s ease;
+    }
+
+    @media screen and (max-width: 1000px) {
+      font-size: 15px;
+
+    }
+  }
+
+  .categories {
+    list-style: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    color: #192a3a;
+    font-size: 15px;
+
+    li {
+      padding-left: 20px;
+      @media screen and (max-width: 1000px) {
+        padding-left: 10px;
+      }
+
+      &.active {
+        font-weight: bold;
+        background-color: rgba(0, 93, 163, 0.02);
+
+
+        & > .title {
+          img {
+            transform: rotate(0);
+          }
+        }
+
+        & > .subcategories {
+          max-height: 70000px;
+        }
+
+        & > .products {
+          max-height:  70000px;
+        }
+      }
+    }
+  }
+}
+
+.subcategories {
+  box-sizing: border-box;
+  list-style: none;
+  max-height: 0;
+  overflow: hidden;
+  font-weight: normal;
+  border-left: #dce1e8 2px solid;
+  margin-left: 20px;
+  padding: 0;
+  color: #3e4f5e;
+  @media screen and (max-width: 1000px) {
+    margin: 0;
+  }
+
+  li {
+    padding-left: 15px !important;
+    background-color: transparent !important;
+    &.active {
+      color: black;
+    }
+  }
+}
+
+.products {
+  box-sizing: border-box;
+  max-height: 0;
+  overflow: hidden;
+  font-weight: normal;
+  border-left: #dce1e8 2px solid;
+  padding-left: 25px;
+  margin-left: 20px;
+  list-style: none;
+  @media screen and (max-width: 1000px) {
+    margin: 0;
+  }
+
+  li {
+    background-color: transparent !important;
+    padding-left: 0!important;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #3e4f5e;
+
+    &::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background-color: black;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: -15px ;
+    }
+
+    .title {
+      margin-left: 0;
+      line-height: 35px;
+      //display: table-cell;
+      //vertical-align: middle;
+    }
+  }
+}

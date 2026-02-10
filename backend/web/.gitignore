@@ -1,0 +1,11 @@
+/assets/*
+/robots.txt
+/phpmyadmin/*
+/uploads/*
+/adm_php
+/adm.php
+adm.php
+/adminer.sql
+/.htaccess
+/index.php
+index.php

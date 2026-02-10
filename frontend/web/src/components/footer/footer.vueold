@@ -1,0 +1,60 @@
+<template>
+    <footer :class="{'registration-page':registrationPage}">
+      <div class="logo">
+        <img v-show="lang==='ru'" src="../../assets/images/logo_ru_footer.svg" alt="logo">
+        <img  v-show="lang==='en' || lang==='cn'" src="../../assets/images/logo_en_footer.svg" alt="logo">
+      </div>
+      <div class="links-list">
+        <ul>
+          <li @click="openModal('support')">
+
+            <img src="../../assets/images/suppor-icon.svg" alt="suppor-icon">
+              {{$t('FOOTER_LINK_SUPPORT')}}
+
+          </li>
+          <li class="mobile">
+            <router-link  :to="localePath('catalog')">
+              {{$t('FOOTER_LINK_CATALOG')}}
+            </router-link>
+            </li>
+          <li class="mobile">
+            <router-link  :to="localePath('news')">
+              {{$t('FOOTER_LINK_NEWS')}}
+            </router-link>
+            </li>
+          <li class="mobile">
+            <router-link :to="localePath({name:'company-page',params:{page:'about-us'}})">
+              {{$t('FOOTER_LINK_COMPANY')}}
+            </router-link>
+            </li>
+         <li class="mobile">
+           <router-link :to="localePath('contacts')">
+              {{$t('FOOTER_LINK_CONTACS')}}
+           </router-link>
+            </li>
+        </ul>
+        <div class="social-links mobile-links" >
+          <a href="https://www.facebook.com/ETC.UTS.group" target="_blank"><img src="../../assets/images/facebook-icon.svg" alt="facebook"></a>
+          <a href="https://www.linkedin.com/company/uts-group" target="_blank"><img src="../../assets/images/in-icon.svg" alt="in"></a>
+        </div>
+      </div>
+      <div class="right-container">
+        <div class="social-links mobile" >
+          <a href="https://www.facebook.com/ETC.UTS.group" target="_blank"><img src="../../assets/images/facebook-icon.svg" alt="facebook"></a>
+          <a href="https://www.linkedin.com/company/uts-group" target="_blank"><img src="../../assets/images/in-icon.svg" alt="in"></a>
+        </div>
+       <!-- <a class="hh-logo" href="https://handh.ru/" target="_blank">
+          <img src="@/assets/images/HH_logo.svg" alt="">
+          <div class="hh_text">{{$t('HH_LOGO')}}</div>
+        </a> -->
+        <div class="copyright" @click="openModal('terms-and-conditions')">
+          Terms and Conditions
+          <span>© СП ООО «ETC» 1994-2019</span>
+        </div>
+      </div>
+    </footer>
+</template>
+
+
+<script src="./footer.js" scoped></script>
+<style lang="scss" src="./footer.scss" scoped></style>

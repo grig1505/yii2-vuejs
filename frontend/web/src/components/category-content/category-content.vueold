@@ -1,0 +1,80 @@
+<template>
+  <div class="category-content">
+    <client-only>
+
+    <div class="head">
+      <h1>{{category.title}}</h1>
+    </div>
+
+    <div class="content">
+      <div class="contenrt-title">
+        {{$t('CATALOG_CATEGORY_ABOUT_MATERIALS')}}
+<!--        О направлении-->
+      </div>
+      <div class="image">
+        <img v-if="image" :src="'/catalog-bg/' + image" alt="image">
+      </div>
+      <div class="description">
+        <p v-html="category.description"></p>
+      </div>
+      <div class="documents"  v-if="category.files && category.files.length">
+        <div class="title">
+          {{$t('CATALOG_CATEGORY_DOCUMENTS')}}
+        </div>
+        <div class="files" >
+          <div class="file" v-for="(file,index) in category.files" :key="index">
+            <a :href="file.src"> <img src="../../assets/images/download.svg" alt="download"></a>
+            <div class="name"> {{file.title}} <span class="size">({{file.size}})</span> </div>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="typeof category.categories === 'object' && category.categories.length > 0" class="wrapper-categories">
+        <div
+          class="wrapper-column-category"
+          v-for="cat in category.categories"
+          :key="cat.id + 'cat'"
+        >
+          <nuxt-link
+            :to="localePath({
+              name: 'catalog-departament-categories-category',
+              params: { category: cat.id, departament: $route.params.departament }
+            })"
+          >{{ cat.title }}</nuxt-link>
+        </div>
+      </div>
+      <div v-else-if="typeof category.products === 'object' && category.products.length > 0" class="wrapper-categories">
+        <div
+          class="wrapper-column-category"
+          v-for="prod in category.products"
+          :key="prod.id + 'prod'"
+        >
+          <nuxt-link
+            :to="localePath({
+              name: 'catalog-departament-categories-category-product',
+              params: { product: prod.id, category: $route.params.category, departament: $route.params.departament }
+            })"
+          >{{ prod.title }}</nuxt-link>
+        </div>
+      </div>
+      <!--<pre>{{ category }}</pre>-->
+      <div class="feedback"  v-if="category.manager && category.manager.length">
+        <div class="contenrt-title">
+          {{$t('CATALOG_CATEGORY_CONTACT')}}
+        </div>
+        <div class="manager" v-for="(manager, index) in category.manager" :key="index">
+          <div class="manager-name" >
+            {{translit(manager.name)}}
+          </div>
+          <a :href="'tel:'+manager.phone" class="manager-phone"> {{manager.phone}} <span class="phoneExt" v-if="manager.phoneExt">{{$t('CONTACTS_PHONE_EXT')}} {{manager.phoneExt}}</span></a>
+          <div class="button" @click="openModalFeedback()">{{$t('CATALOG_CATEGORY_SUBMIT_APPLICATION')}}</div>
+        </div>
+      </div>
+    </div>
+    </client-only>
+  </div>
+</template>
+
+<script src="./category-content.js"></script>
+
+<style scoped lang="scss" src="./category-content.scss"></style>

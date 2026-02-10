@@ -1,0 +1,9 @@
+export default {
+  name: "departament",
+  props:["departament"],
+  methods:{
+    openList(event){
+      event.target.parentElement.classList.toggle('open')
+    },
+  },
+}

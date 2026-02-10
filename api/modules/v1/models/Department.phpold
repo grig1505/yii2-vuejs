@@ -1,0 +1,117 @@
+<?php namespace api\modules\v1\models;
+
+use common\models\Category;
+use common\models\CategoryLang;
+use Yii;
+use yii\helpers\ArrayHelper;
+
+class Department extends \common\models\Category
+{
+	/**
+	 * @return CategoryShort[]
+	 */
+	private static function loadTree()
+	{
+		static $list = null;
+
+		if ($list === null) {
+
+			$list = Yii::$app->cache->getOrSet('category_short_tree', function () {
+				$list = CategoryShort::find()
+					->with(['translation'])
+					->indexBy('category_id')
+					->all();
+
+				foreach ($list as $category)
+				{
+					if (empty($category->parent_id)) {
+						continue;
+					}
+
+					$parent = $list[$category->parent_id];
+					$children = (array)ArrayHelper::getValue($parent->relatedRecords, 'children');
+					$children[] = $category;
+					$parent->populateRelation('children', $children);
+				}
+				return $list;
+			}, 86400);
+		}
+
+		return $list;
+	}
+
+	/**
+	 * @param $id
+	 * @return array
+	 */
+	public function getTree($id)
+	{
+		$arr = [];
+		$tree = self::loadTree();
+		$cats = (array)ArrayHelper::getValue($tree[$id]->relatedRecords, 'children');
+
+		foreach ($cats as $cat)
+		{
+			$url = $cat->name;
+
+			if (\Yii::$app->language != "en" AND \Yii::$app->language != "ru") {
+				$res = CategoryLang::find()
+					->select(['name'])
+					->andWhere(['=', 'owner_id', $cat->category_id])
+					->andWhere(['=', 'language', 'en'])
+					->one();
+				if (is_null($res)) {
+					$url = $cat->name;
+				} else if (!empty($res->name)) {
+					$url = $res->name;
+				}
+			}
+
+			$arr[] = [
+				"id"       => $cat->category_id,
+				"title"    => $cat->name,
+				"url"      => $url,
+				"children" => $this->getTree($cat->category_id),
+			];
+		}
+		return $arr;
+	}
+
+	/**
+	 * @inheritdoc
+	 */
+	public function fields()
+	{
+		return [
+			'id'         => 'category_id',
+			'title'      => 'name',
+			'url'        => function (self $model) {
+				if (\Yii::$app->language == "en" OR \Yii::$app->language == "ru") {
+					return $model->name;
+				} else {
+					$res = CategoryLang::find()
+						->select(['name'])
+						->andWhere(['=', 'owner_id', $model->category_id])
+						->andWhere(['=', 'language', 'en'])
+						->one();
+					if (is_null($res)) {
+						$res = Category::find()
+							->andWhere(['=', 'category_id', $model->category_id])
+							->one();
+						if ($res->name) {
+							return $res->name;
+						}
+					}
+					if (isset($res->name) AND $res->name) {
+						return $res->name;
+					}
+					return $model->name;
+				}
+			},
+			'description',
+			'categories' => function (self $model) {
+				return $this->getTree($model->category_id);
+			},
+		];
+	}
+}

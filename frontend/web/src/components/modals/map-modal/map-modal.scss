@@ -1,0 +1,45 @@
+.map-modal{
+  position: relative;
+  background-color: white;
+  .ymap-container{
+    width: 500px;
+    height: 500px;
+    @media screen and (max-width: 700px) {
+      width: 100vw;
+      height: 80vh;
+    }
+  }
+  .loader{
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    transform: translate(50%, -50%);
+  }
+  .close-button {
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    top: 0;
+    right: -30px;
+    cursor: pointer;
+
+    .gray-close-icon {
+      display: none;
+    }
+
+    img {
+      width: 100%;
+    }
+
+    @media screen and (max-width: 700px) {
+      top: 5px;
+      right: 5px;
+      .white-close-icon {
+        display: none;
+      }
+      .gray-close-icon {
+        display: block;
+      }
+    }
+  }
+}

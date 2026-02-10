@@ -1,0 +1,20 @@
+<template>
+    <div class="wrapper">
+      <div class="background">
+        <video src="../../../assets/temp_video.mp4" muted autoplay loop playsinline></video>
+        <div class="gradient"></div>
+        <div class="title">
+          <h1 v-html="$t('INDEX_MAIN_BLOCK_TITLE')"></h1>
+        </div>
+        <div class="links">
+          <ul>
+            <a v-for="(link, index) in categories" :href="link.href" :key="index"> <li >{{link.title}}</li></a>
+            <router-link :to="localePath('catalog')"><li class="link-to-catalog"> {{$t('INDEX_MAIN_TO_CATALOG')}}</li></router-link>
+          </ul>
+        </div>
+      </div>
+    </div>
+</template>
+
+<script src="./main-block.js" scoped></script>
+<style lang="scss" src="./main-block.scss" scoped></style>

@@ -1,0 +1,86 @@
+.company-menu{
+  padding: 80px;
+  padding-right: 0;
+  flex-shrink: 0;
+  @media screen and (max-width: 1000px){
+    padding: 0;
+    width: 100%;
+  }
+    .desktop{
+      list-style: none;
+      margin: 0;
+      padding-right: 10px;
+      @media screen and (max-width: 1000px){
+        display: none;
+      }
+      a{
+        color: #192a3a;
+        font-size: 16px;
+        font-weight: bold;
+        &.active{
+          color: #005da3;
+        }
+      }
+      li{
+        margin-bottom: 20px;
+      }
+    }
+  .mobile{
+    display: none;
+    width: 100%;
+    position: relative;
+    @media screen and (max-width: 1000px){
+      display: block;
+    }
+    .title{
+      font-size: 20px;
+      font-weight: bold;
+      padding: 25px 16px;
+      display: flex;
+      justify-content: space-between;
+      box-sizing: border-box;
+      width: 100%;
+      color: #444749;
+      &::after{
+        content: url("../../assets/images/arrow-dropdown-black.svg");
+      }
+      &.open{
+        &::after{
+         transform: rotate(180deg);
+        }
+      }
+    }
+    ul{
+      list-style: none;
+      box-sizing: border-box;
+      padding-left: 16px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+      margin: 0;
+      width: 100%;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      z-index: 40;
+      background-color: white;
+      &.open{
+        max-height: 470px;
+        padding-bottom: 15px;
+      }
+      a{
+        font-weight: bold;
+        color: #192a3a;
+        font-size: 16px;
+        &.active{
+          color: #005da3;
+        }
+      }
+      li{
+        padding: 15px 0;
+
+      }
+    }
+  }
+
+}

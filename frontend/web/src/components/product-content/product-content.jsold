@@ -1,0 +1,180 @@
+import Cookies from 'js-cookie'
+import modal from '~/components/modals/modal.vue'
+import {cookiesService} from "../../services/cookies-service"
+
+export default {
+  name: "product-content",
+  scrollToTop: true,
+  components:{
+    modal,
+  },
+  data() {
+    return {
+      modalFlag:false,
+      modalType:'',
+      modalData:'',
+      scrollFormulation: 0,
+      classActiveLeftFlag: false,
+      classActiveRightFlag: false,
+      //Начальная позиция событий touch
+      touchStartPosition: 0,
+      interval: '',
+    }
+  },
+  methods: {
+    touchHandler(event) {
+      //Устанавливаем начальную позицию события touch
+      if (event.changedTouches) {
+        this.touchStartPosition = Math.floor(event.changedTouches[0].clientX)
+      }
+    },
+    //Скролл перетаскиванием на touch
+    touchSroll(event) {
+      //  Ограничение скрола
+      var limit = this.$refs.formulationWrapper.clientWidth - this.$refs.formulationContainer.scrollWidth
+      if (limit < 0) {
+        //Определяем расстояние
+        var path = (this.touchStartPosition - event.changedTouches[0].clientX)
+        if (limit < (this.scrollFormulation - path)) {
+          //  Сдвиг контейнера
+          this.scrollFormulation -= path
+          this.classActiveLeftFlag = true
+          this.classActiveRightFlag = true
+
+          if (this.scrollFormulation > 0) {
+            this.scrollFormulation = 0
+            this.classActiveLeftFlag = false
+          }
+          //Двигаем контейнер
+          this.$refs.formulationContainer.style.left = this.scrollFormulation + 'px'
+        } else {
+          this.classActiveRightFlag = false
+
+        }
+        //Запоминаем позицию касания
+        this.touchStartPosition = Math.floor(event.changedTouches[0].clientX)
+      }
+
+    },
+    scrollContainer(direction) {
+
+      var limit = this.$refs.formulationWrapper.clientWidth - this.$refs.formulationContainer.scrollWidth
+      if (limit < 0) {
+        if (direction === 'right') {
+          if (this.scrollFormulation - 25 > limit) {
+            this.scrollFormulation -= 25
+            this.classActiveLeftFlag = true
+          } else {
+            this.scrollFormulation = limit
+            this.classActiveRightFlag = false
+          }
+        }
+        if (direction === 'left') {
+          if (this.scrollFormulation + 25 < 0) {
+            this.scrollFormulation += 25
+            this.classActiveRightFlag = true
+          } else {
+            this.scrollFormulation = 0
+            this.classActiveLeftFlag = false
+          }
+        }
+        this.$refs.formulationContainer.style.left = this.scrollFormulation + 'px'
+      }
+    },
+    scrollIntervalStart(direction) {
+      if (!this.interval) {
+        this.interval = setInterval(() => {
+          this.scrollContainer(direction)
+        }, 50)
+      }
+    },
+    toutchRight() {
+      this.scrollIntervalStart('right')
+    },
+    toutchLeft() {
+      this.scrollIntervalStart('left')
+    },
+    clearScrollInterval() {
+      clearInterval(this.interval)
+      this.interval = 0
+    },
+    openModalFeedback(){
+      var params = {
+        type:'application',
+        data:{
+          departmentId:this.$route.params.departament,
+        },
+      }
+      this.$nuxt.$emit('OPEN-MODAL',params)
+    },
+  },
+  created() {
+    var lang = cookiesService.gelLanguage()
+    if(lang!=='ru'){
+      this.$router.replace(this.localePath('catalog'))
+    }
+    //Устанавливаем язык на русский
+    // if(this.$i18n.locale !== 'ru'){
+    //   this.$router.replace('/catalog/'+this.$route.params.departament + '/' + this.$route.params.category)
+    // }
+
+    // this.$store.dispatch('catalog/getProductById', this.$route.params.product)
+
+
+
+  },
+  mounted() {
+    if(this.currentProduct.coFormulation && this.currentProduct.coFormulation.length){
+      if (process.browser ) {
+        window.addEventListener('resize',(event)=>{
+          var limit = this.$refs.formulationWrapper.clientWidth - this.$refs.formulationContainer.scrollWidth
+          if (limit > 0) {
+            this.classActiveRightFlag = false
+            this.classActiveLeftFlag = false
+            this.scrollFormulation = 0
+            this.$refs.formulationContainer.style.left = this.scrollFormulation + 'px'
+          }else{
+            if(this.scrollFormulation === 0){
+              this.classActiveRightFlag = true
+              this.classActiveLeftFlag = false
+            }else{
+              if(this.scrollFormulation <= limit){
+                this.classActiveRightFlag = false
+                this.classActiveLeftFlag = true
+              }else{
+                this.classActiveRightFlag = true
+                this.classActiveLeftFlag = true
+              }
+            }
+          }
+        })
+      }
+      var limit = this.$refs.formulationWrapper.clientWidth - this.$refs.formulationContainer.scrollWidth
+      if (limit < 0) {
+        this.classActiveRightFlag = true
+      }
+    }
+
+  },
+  computed: {
+    currentProduct() {
+      return this.$store.state.catalog.currentProduct
+    },
+    getToken() {
+      if (cookiesService.getCookie()) {
+        return true
+      }
+      return false
+    },
+  },
+  watch: {
+    '$route.params.product'() {
+      this.$store.dispatch('catalog/getProductById', this.$route.params.product)
+      if(process.browser) { window.scrollTo(0,0)}
+      var lang = cookiesService.gelLanguage()
+      if(lang!=='ru'){
+        this.$router.replace(this.localePath({ name: 'catalog-departament-categories', params: { departament: this.$route.params.departament}}))
+      }
+    },
+  },
+}

@@ -1,0 +1,242 @@
+.departament {
+  background-color: #0061aa;
+  width: calc(100% / 3);
+  padding: 32px 0 32px 32px;
+  box-sizing: border-box;
+  height: 435px;
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: calc(100% + 90px) 30px;
+}
+
+.departament.volokna-i-tekstil {
+  background-image: url("../../assets/images/departament-bg/volokna-i-tekstil.png");
+}
+
+.departament.kompozity {
+  background-image: url("../../assets/images/departament-bg/kompozity.png");
+}
+
+.departament.kosmetika-i-bytovaya-himiya {
+  background-image: url("../../assets/images/departament-bg/kosmetika-i-bytovaya-himiya.png");
+}
+
+.departament.neft-i-gaz {
+  background-image: url("../../assets/images/departament-bg/neft-i-gaz.png");
+}
+
+.departament.pishchevye-ingredienty {
+  background-image: url("../../assets/images/departament-bg/pishchevye-ingredienty.png");
+}
+
+.departament.plastiki-i-dobavki {
+  background-image: url("../../assets/images/departament-bg/plastiki-i-dobavki.png");
+}
+
+.departament.pokrytiya {
+  background-image: url("../../assets/images/departament-bg/pokrytiya.png");
+}
+
+.departament.rastvoriteli {
+  background-image: url("../../assets/images/departament-bg/rastvoriteli.png");
+}
+
+.departament.rezinohimiya {
+  background-image: url("../../assets/images/departament-bg/rezinohimiya.png");
+}
+
+.departament.specialnaya-i-obshchaya-himiya {
+  background-image: url("../../assets/images/departament-bg/specialnaya-i-obshchaya-himiya.png");
+}
+
+.departament.stroitelnaya-himiya {
+  background-image: url("../../assets/images/departament-bg/stroitelnaya-himiya.png");
+}
+
+.departament.farmacevtika {
+  background-image: url("../../assets/images/departament-bg/farmacevtika.png");
+}
+
+.departament.poliuretany {
+  background-image: url("../../assets/images/departament-bg/poliuretany.png");
+}
+
+.departament.himiya-dlya-cbp {
+  background-image: url("../../assets/images/departament-bg/himiya-dlya-cbp.png");
+  background-position: calc(100% + 2px) 38px;
+}
+
+@media screen and (max-width: 1280px) and (max-height: 800px) and (orientation: landscape) {
+  .departament {
+    height: 456px;
+  }
+}
+
+@media screen and (max-width: 1050px) and (max-height: 1400px) and (orientation: portrait) {
+  .departament {
+    height: 454px;
+  }
+}
+
+@media screen and (max-width: 800px) and (max-height: 1280px) and (orientation: portrait), screen and (max-width: 824px) and (max-height: 412px) and (orientation: landscape) {
+  .departament {
+    height: 402px;
+  }
+}
+
+@media screen and (max-width: 1000px) and (orientation: portrait) {
+  .departament {
+    width: 50%;
+    padding: 15px 0 15px 15px;
+  }
+}
+
+@media screen and (max-width: 1000px) and (orientation: landscape) {
+  .departament {
+    width: 50%;
+    padding: 15px 0 15px 15px;
+  }
+}
+
+@media screen and (max-width: 800px) and (max-height: 1050px) and (orientation: portrait) {
+  .departament {
+    height: 402px;
+  }
+}
+
+@media screen and (max-width: 650px), screen and (max-width: 815px) and (max-height: 415px) and (orientation: landscape) {
+  .departament {
+    max-height: unset;
+    height: 350px;
+    width: 100%;
+    min-height: 0;
+    padding-bottom: 40px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: max-height 0.5s ease;
+    background-size: 210px;
+    background-position: calc(100% + 60px) 40px;
+  }
+}
+
+.departament:hover {
+  background-color: #0c71bd !important;
+}
+
+.departament:nth-child(even) {
+  background-color: #005da3;
+}
+
+.departament .title {
+  display: block;
+  color: white;
+  font-weight: bold;
+  margin-bottom: 20px;
+  font-size: 19px;
+  width: 100%;
+  line-height: 1.59;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 1000px) {
+  .departament .title {
+    margin-bottom: 7px;
+  }
+}
+
+.departament .categories {
+  max-height: calc(100% - 80px);
+  overflow-y: auto;
+  /* width */
+  /* width */
+  /* Track */
+  /* Handle */
+  /* Handle on hover */
+}
+
+.departament .categories::-webkit-scrollbar {
+  width: 4px;
+}
+
+.departament .categories::-webkit-scrollbar-track {
+  background: #0061aa;
+}
+
+.departament .categories::-webkit-scrollbar-thumb {
+  background: #fff;
+}
+
+.departament .categories::-webkit-scrollbar-thumb:hover {
+  background: #1982d2;
+}
+
+@media screen and (max-width: 650px) {
+  .departament .categories {
+    margin-bottom: 14px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .departament .categories {
+    padding-right: 10px;
+  }
+  .departament .categories::-webkit-scrollbar, .departament .categories:hover::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+.departament .categories ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.departament .categories ul li {
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.36;
+}
+
+.departament .categories ul li::after {
+  transform: rotate(-90deg);
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.departament .categories ul li:last-child {
+  margin-bottom: 0;
+}
+
+.departament .categories ul li a {
+  word-break: break-word;
+  color: #7fbdec;
+}
+
+.departament .categories ul li a:hover {
+  color: #fff;
+}
+
+.departament .view-all-catalog-link {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.departament .view-all-catalog-link .view-all {
+  color: white;
+  padding: 10px 15px;
+  background-color: #1982d2;
+  width: max-content;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.departament .view-all-catalog-link .view-all span {
+  margin-left: 10px;
+  color: #54a6e0;
+}

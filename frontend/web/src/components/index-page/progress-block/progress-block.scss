@@ -1,0 +1,42 @@
+.progress-block {
+  box-sizing: border-box;
+  height: 38vw;
+  max-height: 535px;
+  padding: 90px 50px;
+  color: white;
+  position: relative;
+  width: 60%;
+  flex-shrink: 2;
+  background-color: #fff;
+  @media screen and (min-width: 1401px) {
+    padding-right: calc(50% - 650px);
+    flex: auto;
+    width: auto;
+  }
+  @media screen and (max-width: 1250px) {
+    min-height: 400px;
+  }
+  @media screen and (max-width: 1024px) {
+    width: 100%;
+    padding: 40px 16px;
+  }
+
+  .images {
+    display: flex;
+    height: 100%;
+
+    a {
+      background-color: white;
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        height: 70%;
+        display: block;
+        max-width: 100%;
+      }
+    }
+  }
+}

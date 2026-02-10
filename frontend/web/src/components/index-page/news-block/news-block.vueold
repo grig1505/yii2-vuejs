@@ -1,0 +1,28 @@
+<template>
+    <div class="news-block">
+      <div class="title">
+        <h2>
+            {{$t('INDEX_NEWS_BLOCK_TITLE')}}
+        </h2>
+      </div>
+      <div class="news-list">
+        <ul>
+          <li v-for="(news, index) in $store.state.news.list" :key="index" v-if="index < 3">
+
+            <router-link :to="localePath({name:'news-newsId', params:{newsId:news.id}})"> <div class="name">
+              {{news.title}}
+            </div> </router-link>
+            <div class="date">
+              {{news.date}}
+            </div>
+          </li>
+        </ul>
+        <div class="all-news">
+          <router-link :to="localePath('news')">{{$t('INDEX_NEWS_BLOCK_ALL_NEWS')}} </router-link>
+        </div>
+      </div>
+    </div>
+</template>
+
+<script src="./news-block.js" scoped></script>
+<style lang="scss" src="./news-block.scss" scoped></style>

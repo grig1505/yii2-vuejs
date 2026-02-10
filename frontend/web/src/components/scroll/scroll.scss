@@ -1,0 +1,47 @@
+.scroll{
+  background-color: white;
+  position: relative;
+  align-self: flex-start;
+  .scrollContainer{
+    position: absolute;
+    height: 55vh;
+    width: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+    //right: -10px;
+    background-color: #c2c9cf;
+    border-radius: 6px;
+    @media screen and (max-width: 1024px) {
+      opacity: 0;
+    }
+    .cursor{
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 80px;
+      width: 5px;
+      background-color: #84939f;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+  }
+  .text{
+    color: #192a3a;
+    font-size: 15px;
+    overflow: hidden;
+    height: 55vh;
+    position: relative;
+    width: calc(100% - 10px);
+    @media screen and (max-width: 600px) {
+      height: 45vh;
+    }
+    .content{
+      width: calc(100% - 14px);
+      top: 0;
+      left: 0;
+      position: absolute;
+    }
+  }
+}

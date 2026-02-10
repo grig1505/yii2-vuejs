@@ -1,0 +1,16 @@
+.registration{
+  min-height: 100vh!important;
+  box-sizing: border-box;
+  display: flex;
+  //align-items: center;
+  padding-top: 90px;
+  padding-bottom: 50px;
+  justify-content: center;
+  background-color: #075590;
+  @media screen and (max-width: 1250px){
+    min-height: calc(100vh - 60px);
+  }
+  @media screen and (max-width: 550px){
+    padding-top: 60px;
+  }
+}

@@ -1,0 +1,321 @@
+.banner {
+    .background {
+        padding-top: 69px;
+        padding-left: 120px;
+        width: 100%;
+        height: 45vw;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+/*                  background: {
+            image: url("../../../assets/images/main-block-bg-min.jpg");
+            size: cover;
+            position: center;
+        }  */
+        @media (max-width: 1636px) {
+            height: auto;
+        }
+        @media (max-width:1766px) {
+            padding-bottom: 65px;
+        }
+        @media (max-width: 1344px) {
+            padding-top: 60px;
+            padding-bottom: 30px;
+        }
+        @media (max-width: 1210px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+            padding-left: 32px;
+        }
+        @media (max-width: 990px) {
+            height: auto;
+            padding-left: 32px;
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 640px) {
+            height: auto;
+            padding-left: 30px;
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 553px) {
+            height: auto;
+            padding-left: 30px;
+            padding-top: 7%;
+            padding-bottom: 7%;
+        }
+        @media (max-width: 320px) {
+            height: auto;
+            padding-left: 15px;
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+    }
+    .background:after {
+        content: "";
+        z-index: 2;
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: transparent;
+        background-image: linear-gradient(247deg, rgba(27, 88, 135, 0), rgba(5, 54, 90, 0.66)), linear-gradient(to bottom, rgba(32, 67, 94, 0.43), rgba(5, 54, 90, 0.7));
+       /*  background-image: linear-gradient(247deg, rgba(15, 15, 15, 0), rgba(15, 15, 15, 0.2)), linear-gradient(to bottom, rgba(15, 15, 15, 0.4), rgba(15, 15, 15, 0.6)); */
+    }
+    .video_head {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        @media (max-width: 1278px) {
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+    .may {
+        width: 100%;
+        z-index: 2;
+        position: absolute;
+        top: 0;
+        left: 0;
+        @media screen and (max-width: 1250px) {
+            height: auto;
+        }
+        @media screen and (max-width: 850px) {
+            display: none;
+        }
+    }
+    .may2 {
+        display: none;
+        width: 100%;
+        z-index: 2;
+        position: absolute;
+        top: 0;
+        left: 0;
+        @media screen and (max-width: 1250px) {
+            height: auto;
+        }
+        @media screen and (max-width: 850px) {
+            display: block !important;
+        }
+    }
+    .th1 {
+        position: relative;
+        z-index: 20;
+        box-sizing: border-box;
+        h1 {
+            font-size: 62px;
+            line-height: 76px;
+            color: white;
+            margin: 0;
+            padding: 0;
+            font-weight: bold;
+            text-transform: uppercase;
+            @media (max-width: 1344px) {
+                font-size: 54px;
+                line-height: 57px;
+            }
+            @media (max-width: 1210px) {
+                font-size: 45px;
+                line-height: 45px;
+            }
+            @media (max-width: 990px) {
+                font-size: 32px;
+                line-height: 32px;
+            }
+            @media (max-width: 553px) {
+                font-size: 27px;
+                line-height: 27px;
+            }
+            @media (max-width: 464px) {
+                font-size: 27px;
+                line-height: 27px;
+            }
+            @media (max-width: 450px) {
+                font-size: 20px;
+                line-height: 26px;
+            }
+            @media (max-width: 320px) {
+                font-size: 20px;
+                line-height: 26px;
+            }
+        }
+    }
+    .desc_text {
+        padding-top: 3%;
+        padding-bottom: 3%;
+        color: #fff;
+        z-index: 11;
+        position: relative;
+        font-size: 28px;
+       /*  font-size: 22px; */
+     
+        @media (max-width:1744px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 1344px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 1210px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 990px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 990px) {
+            font-size: 18px;
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 640px) {
+            font-size: 14px;
+            padding-top: 4%;
+            padding-bottom: 4%;
+            width: 100%;
+        }
+        @media (max-width: 464px) {
+            font-size: 13px;
+        }
+        @media (max-width: 320px) {
+            font-size: 13px;
+        }
+    }
+    .date_ind {
+        padding-top: 3%;
+        padding-bottom: 0%;
+        color: #ffcb00;
+        z-index: 11;
+        position: relative;
+        font-size: 36px;
+        font-weight: bold;
+     
+        @media (max-width:1744px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 1344px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 1210px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 990px) {
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 990px) {
+            font-size: 18px;
+            padding-top: 4%;
+            padding-bottom: 4%;
+        }
+        @media (max-width: 640px) {
+            font-size: 14px;
+            padding-top: 4%;
+            padding-bottom: 4%;
+            width: 100%;
+        }
+        @media (max-width: 464px) {
+            font-size: 13px;
+        }
+        @media (max-width: 320px) {
+            font-size: 13px;
+        }
+    }
+    .t_icon {
+        font-size: 25px;
+        @media (max-width: 1344px) {
+            font-size: 25px;
+        }
+        @media (max-width: 1210px) {
+            font-size: 22px;
+        }
+        @media (max-width: 990px) {
+            font-size: 16px;
+        }
+        @media (max-width: 640px) {
+            width: max-content;
+            font-size: 14px;
+        }
+        @media (max-width: 464px) {
+            font-size: 13px;
+        }
+        @media (max-width: 320px) {
+            font-size: 13px;
+        }
+    }
+    .ul_links {
+        position: relative;
+        z-index: 3;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0;
+        padding-left: 0;
+        @media (max-width: 990px) {
+            width: 55%;
+        }
+        @media (max-width: 990px) {
+            width: 65%;
+        }
+        @media (max-width: 640px) {
+            width: 100%;
+        }
+        li {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18%;
+            a {
+                color: white;
+                /* #005392 */
+                text-decoration: none;
+            }
+            a:hover .t_icon {
+                color: #FECC00;
+                transition: all 300ms ease;
+            }
+            a:hover path {
+                transition: all 300ms ease;
+                fill: #FECC00;
+                color: #FECC00;
+                background-color: #FECC00;
+            }
+            @media (max-width: 1250px) {
+                padding: 12px;
+            }
+            @media (max-width: 990px) {
+                width: 33%;
+                justify-content: center;
+                padding: 0;
+                img {
+                    max-width: 40px;
+                }
+            }
+            @media (max-width: 640px) {
+                padding-left: 0;
+                padding-right: 0;
+                img {
+                    max-width: 30px;
+                }
+            }
+            @media (max-width: 553px) {
+                font-size: 10px;
+            }
+            @media (max-width: 320px) {
+                width: 33%;
+            }
+        }
+    }
+}
